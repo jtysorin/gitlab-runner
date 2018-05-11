@@ -13,7 +13,8 @@ data:
 
     set -xe
 
-    cp /scripts/config.toml /etc/gitlab-runner/
+    mkdir ~/.gitlab-runner
+    cp /scripts/config.toml ~/.gitlab-runner/config.toml
 
     # Register the runner
     /entrypoint register --non-interactive \

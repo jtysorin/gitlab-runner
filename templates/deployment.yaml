@@ -104,6 +104,9 @@ spec:
         {{- end }}
         resources:
 {{ toYaml .Values.resources | indent 10 }}
+        securityContext:
+          runAsUser: 100
+          fsGroup: 65533
       volumes:
       {{ if .Values.runners.privileged }}
       - name: var-run-docker-sock
