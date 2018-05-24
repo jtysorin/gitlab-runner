@@ -91,6 +91,18 @@ runners:
   ##
   # namespace:
 
+  ## Defines the list of tags to be applied to this runner when it is registered
+  ##
+  tagList: ""
+
+  ## Register to run untagged builds
+  ##
+  runUntagged: false
+
+  ## Unlock Runner from current project
+  ##
+  runUnlocked: false
+
   ## Distributed runners caching
   ## ref: https://gitlab.com/gitlab-org/gitlab-runner/blob/master/docs/configuration/autoscale.md#distributed-runners-caching
   ##

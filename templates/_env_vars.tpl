@@ -33,6 +33,16 @@
   value: {{ default "" .Values.runners.helpers.cpuRequests | quote }}
 - name: KUBERNETES_HELPERS_MEMORY_REQUEST
   value: {{ default "" .Values.runners.helpers.memoryRequests | quote }}
+- name: RUNNER_TAG_LIST
+  value: {{ default "" .Values.runners.tagList | quote }}
+{{ if .Values.runners.runUntagged }}
+- name: REGISTER_RUN_UNTAGGED
+  value: "true"
+{{ end }}
+{{ if .Values.runners.runUnlocked }}
+- name: REGISTER_LOCKED
+  value: "false"
+{{ end }}
 {{- if .Values.runners.cache -}}
 {{ include "cache_s3" . }}
 {{- end }}
