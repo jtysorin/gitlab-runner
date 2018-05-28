@@ -37,6 +37,8 @@
   value: {{ default "" .Values.runners.helpers.cpuRequests | quote }}
 - name: KUBERNETES_HELPERS_MEMORY_REQUEST
   value: {{ default "" .Values.runners.helpers.memoryRequests | quote }}
+- name: KUBERNETES_NODE_SELECTOR
+  value: {{ default "{}" .Values.runners.nodeSelector | quote }}
 {{- if .Values.runners.cache -}}
 {{ include "cache_s3" . }}
 {{- end }}

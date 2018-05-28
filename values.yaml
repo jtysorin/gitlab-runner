@@ -71,6 +71,10 @@ runners:
   ##
   image: ubuntu:16.04
 
+  ## Specify a custom node selector.
+  ##   
+  nodeSelector: {}
+
   ## Specify one or more imagePullSecrets
   ##
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
