@@ -19,8 +19,13 @@
   value: {{ default "" .Values.runners.builds.cpuRequests | quote }}
 - name: KUBERNETES_MEMORY_REQUEST
   value: {{ default "" .Values.runners.builds.memoryRequests| quote }}
+{{- if .Values.rbac.create }}
+- name: KUBERNETES_SERVICE_ACCOUNT
+  value: {{ template "gitlab-runner.fullname" . }}
+{{- else }}
 - name: KUBERNETES_SERVICE_ACCOUNT
   value: {{ default "" .Values.runners.serviceAccountName | quote }}
+{{- end }}
 - name: KUBERNETES_SERVICE_CPU_LIMIT
   value: {{ default "" .Values.runners.services.cpuLimit | quote }}
 - name: KUBERNETES_SERVICE_MEMORY_LIMIT
