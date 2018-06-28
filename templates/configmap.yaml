@@ -13,7 +13,12 @@ data:
     set -e
     mkdir /home/gitlab-runner/.gitlab-runner/
     cp /scripts/config.toml /home/gitlab-runner/.gitlab-runner/
-
+    
+    # Link global certificates to home directory (required for runAsUser)
+    if [[ -d '/etc/gitlab-runner/certs/' ]] ; then
+      ln -sT /etc/gitlab-runner/certs/ /home/gitlab-runner/.gitlab-runner/certs
+    fi
+    
     # Register the runner
     if [[ -f /secrets/s3-access-key && -f /secrets/s3-secret-key ]]; then
       export S3_ACCESS_KEY=$(cat /secrets/s3-access-key)
