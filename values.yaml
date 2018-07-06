@@ -108,6 +108,14 @@ runners:
   # - docker
   # - kubernetes
 
+  ## Allows to customize the job running environment
+  ##
+  ## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-runners-section
+  ##
+  env: {}
+    # GIT_SSL_NO_VERIFY: true
+    # DOCKER_HOST: tcp://localhost:2375
+
   ## Run all containers with the privileged flag enabled
   ## This will allow the docker:dind image to run if you need to run Docker
   ## commands. Please read the docs before turning this on:

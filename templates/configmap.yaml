@@ -29,7 +29,10 @@ data:
     fi
 
     /entrypoint register --non-interactive \
-      --executor kubernetes
+      --executor kubernetes \
+      {{- range $key, $val := .Values.runners.env }}
+      --env {{ $key }}={{ $val | quote }} \
+      {{- end }}
 
     # Start the runner
     /entrypoint run --user=gitlab-runner \
