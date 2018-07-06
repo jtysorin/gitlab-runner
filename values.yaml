@@ -79,6 +79,11 @@ rbac:
 metrics:
   enabled: true
 
+## Allows to specify **any** gitlab-runner supported environment variable. Be careful!
+additionalConf: {}
+#  RUNNER_SHELL: zsh
+#  DOCKER_CPUS: 4
+
 ## Configuration for the Pods that that the runner launches for each new job
 ##
 runners:

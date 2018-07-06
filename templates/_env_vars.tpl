@@ -56,4 +56,8 @@
 {{- if .Values.runners.cache -}}
 {{ include "gitlab-runner.cache_s3" . }}
 {{- end }}
+{{- range $key, $val := .Values.additionalConf }}
+- name: {{ $key }}
+  value: {{ $val | quote }}
+{{- end }}
 {{- end }}
