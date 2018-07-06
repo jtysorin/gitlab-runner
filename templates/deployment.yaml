@@ -51,7 +51,7 @@ spec:
         imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
         command: ["/bin/bash", "/scripts/entrypoint"]
         env:
-        {{ include "gitlab-runner.runner-env-vars" . | indent 8 }}
+        {{- include "gitlab-runner.runner-env-vars" . | indent 8 }}
         livenessProbe:
           exec:
             command: ["/usr/bin/pgrep","gitlab.*runner"]

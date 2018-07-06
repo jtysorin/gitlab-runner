@@ -11,10 +11,10 @@
 - name: RUNNER_TAG_LIST
   value: {{ range .Values.runners.tags }}{{ . }},{{ end }}
 {{- end }}
-{{ if .Values.runners.privileged }}
+{{- if .Values.runners.privileged }}
 - name: KUBERNETES_PRIVILEGED
   value: "true"
-{{ end }}
+{{- end }}
 {{- range .Values.runners.imagePullSecrets }}
 - name: KUBERNETES_IMAGE_PULL_SECRETS
   value: {{ range .Values.runners.tags }}{{ . | quote }},{{ end }}
