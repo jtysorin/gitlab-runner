@@ -13,6 +13,10 @@
 - name: KUBERNETES_PRIVILEGED
   value: "true"
 {{ end }}
+{{- range .Values.runners.imagePullSecrets }}
+- name: KUBERNETES_IMAGE_PULL_SECRETS
+  value: {{ range .Values.runners.tags }}{{ . | quote }},{{ end }}
+{{- end }}
 - name: KUBERNETES_NAMESPACE
   value: {{ default .Release.Namespace .Values.runners.namespace | quote }}
 - name: KUBERNETES_CPU_LIMIT
