@@ -39,6 +39,10 @@
   value: {{ default "" .Values.runners.services.cpuRequests | quote }}
 - name: KUBERNETES_SERVICE_MEMORY_REQUEST
   value: {{ default "" .Values.runners.services.memoryRequests | quote }}
+{{- if .Values.runners.helpers.image }}
+- name: KUBERNETES_HELPER_IMAGE
+  value: {{ .Values.runners.helpers.image | quote }}
+{{- end }}
 - name: KUBERNETES_HELPER_CPU_LIMIT
   value: {{ default "" .Values.runners.helpers.cpuLimit | quote }}
 - name: KUBERNETES_HELPER_MEMORY_LIMIT

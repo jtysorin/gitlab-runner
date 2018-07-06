@@ -169,6 +169,7 @@ runners:
   ## Helper Container specific configuration
   ##
   helpers: {}
+    # image: gitlab/gitlab-runner-helper:x86_64-80b03db9
     # cpuLimit: 200m
     # memoryLimit: 256Mi
     # cpuRequests: 100m
