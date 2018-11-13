@@ -50,10 +50,15 @@
 {{- if .Values.runners.cache -}}
 {{ include "gitlab-runner.cache" . }}
 {{- end }}
-{{- if .Values.envVars -}}
-{{ range .Values.envVars }}
+{{- if .Values.envVars }}
+{{- range .Values.envVars }}
 - name: {{ .name }}
+{{- if .valueFrom }}
+  valueFrom:
+{{ toYaml .valueFrom | indent 4 -}}
+{{- else }}
   value: {{ .value | quote }}
+{{- end }}
 {{- end }}
 {{- end }}
 {{- end }}
