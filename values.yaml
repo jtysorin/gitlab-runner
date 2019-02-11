@@ -210,6 +210,10 @@ runners:
   ##
   # nodeSelector: {}
 
+  ## Runner environment variables
+  ## Configure variables that will be exposed in jobs execution context
+  environment: {}
+
 ## Configure resource requests and limits
 ## ref: http://kubernetes.io/docs/user-guide/compute-resources/
 ##
