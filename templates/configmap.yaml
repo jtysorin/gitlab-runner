@@ -41,6 +41,19 @@ data:
     if ! sh /scripts/register-the-runner; then
       exit 1
     fi
+    
+    cat >> /home/gitlab-runner/.gitlab-runner/config.toml <<-EOF
+    {{- if .Values.runners.volumes }}
+    {{- range .Values.runners.volumes }}
+      [[runners.kubernetes.volumes.{{ .type }}]]
+      {{- range $key, $value := . }}
+      {{- if ne $key "type" }}
+        {{ $key }} = "{{ $value }}"
+      {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- end }}
+    EOF
 
     # Start the runner
     /entrypoint run --user=gitlab-runner \
@@ -79,7 +92,7 @@ data:
         exit 1
       fi
 
-      sleep 5 
+      sleep 5
     done
 
     exit 0
