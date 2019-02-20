@@ -11,8 +11,8 @@ data:
   entrypoint: |
     #!/bin/bash
     set -e
-    mkdir -p /home/gitlab-runner/.gitlab-runner/
-    cp /scripts/config.toml /home/gitlab-runner/.gitlab-runner/
+    mkdir -p ${HOME}/.gitlab-runner/
+    cp /scripts/config.toml ${HOME}/.gitlab-runner/
 
     # Register the runner
     if [[ -f /secrets/accesskey && -f /secrets/secretkey ]]; then
@@ -44,7 +44,7 @@ data:
 
     # Start the runner
     /entrypoint run --user=gitlab-runner \
-      --working-directory=/home/gitlab-runner
+      --working-directory=${HOME}
 
   config.toml: |
     concurrent = {{ .Values.concurrent }}
