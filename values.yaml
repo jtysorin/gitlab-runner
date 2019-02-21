@@ -85,6 +85,10 @@ runners:
   ##
   image: ubuntu:16.04
 
+  ## Home directory to use in the container. Normally not necessary to change, but in some environments (like OpenShift),
+  ## it must be set to function properly.
+  # homeDir: /home/gitlab-runner
+
   ## Specify one or more imagePullSecrets
   ##
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
@@ -226,6 +230,16 @@ resources: {}
 ##
 affinity: {}
 
+## Security context for pods
+## The default should for Kubernetes, but may need to be adjusted for variants such as OpenShift
+## For example, OpenShift requires users greater than 1000
+## Or in some cases it may be desirable to remove it entirely by setting it to null
+##
+securityContext:
+  runAsUser: 100
+  fsGroup: 65533
+
+
 ## Node labels for pod assignment
 ## Ref: https://kubernetes.io/docs/user-guide/node-selection/
 ##
@@ -251,3 +265,6 @@ tolerations: []
 # envVars:
 #   - name: RUNNER_EXECUTOR
 #     value: kubernetes
+## If the Home directory and other environment variables must be overridden, then RUNNER_ENV
+## must be explicitly set by the user's values.yaml file
+##

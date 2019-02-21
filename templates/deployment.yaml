@@ -21,12 +21,14 @@ spec:
         prometheus.io/port: '9252'
         {{- end }}
     spec:
+      securityContext:
+{{ toYaml .Values.securityContext | indent 8 }}
       initContainers:
       - name: configure
         command: ['sh', '/config/configure']
         image: {{ include "gitlab-runner.image" . }}
         env:
-        {{ include "gitlab-runner.runner-env-vars" . | indent 8 }}
+        {{ include "gitlab-runner.runner-env-vars" . | indent 10 }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets
@@ -52,7 +54,7 @@ spec:
         imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
         command: ["/bin/bash", "/scripts/entrypoint"]
         env:
-        {{ include "gitlab-runner.runner-env-vars" . | indent 8 }}
+        {{ include "gitlab-runner.runner-env-vars" . | indent 10 }}
         livenessProbe:
           exec:
             command: ["/bin/bash", "/scripts/check-live"]
@@ -76,13 +78,13 @@ spec:
         - name: runner-secrets
           mountPath: /secrets
         - name: etc-gitlab-runner
-          mountPath: /.gitlab-runner
+          mountPath: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}/.gitlab-runner
         - name: scripts
           mountPath: /scripts
         {{- if .Values.certsSecretName }}
         - name: custom-certs
           readOnly: true
-          mountPath: /.gitlab-runner/certs/
+          mountPath: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}/.gitlab-runner/certs/
         {{- end }}
         resources:
 {{ toYaml .Values.resources | indent 10 }}

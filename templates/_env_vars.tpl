@@ -1,4 +1,23 @@
-{{- define "gitlab-runner.runner-env-vars" }}
+{{- define "gitlab-runner.runner-env-vars" -}}
+{{- $envVars := list -}}
+{{- $found := false -}}
+{{- if and .Values.envVars .Values.runners.homeDir -}}
+{{-   range .Values.envVars -}}
+{{-     if eq .name "RUNNER_ENV" -}}
+{{-       $envVars = append $envVars (dict "name" .name "value" (printf "%s,HOME=%s" .value $.Values.runners.homeDir)) -}}
+{{-       $found = true -}}
+{{-     else -}}
+{{-       $envVars = append $envVars (dict "name" .name "value" .value) -}}
+{{-     end -}}
+{{-   end -}}
+{{-   if not $found -}}
+{{-     $envVars = append $envVars (dict "name" "RUNNER_ENV" "value" .Values.runners.homeDir) -}}
+{{-   end -}}
+{{-   $envVars = append $envVars (dict "name" "RUNNER_BUILDS_DIR" "value" .Values.runners.homeDir) -}}
+{{- else if .Values.runners.homeDir -}}
+{{-   $envVars = append $envVars (dict "name" "RUNNER_ENV" "value" .Values.runners.homeDir) -}}
+{{-   $envVars = append $envVars (dict "name" "RUNNER_BUILDS_DIR" "value" .Values.runners.homeDir) -}}
+{{- end }}
 - name: CI_SERVER_URL
   value: {{ include "gitlab-runner.gitlabUrl" . }}
 - name: CLONE_URL
@@ -54,8 +73,8 @@
 {{- if .Values.runners.cache -}}
 {{ include "gitlab-runner.cache" . }}
 {{- end }}
-{{- if .Values.envVars -}}
-{{ range .Values.envVars }}
+{{- if $envVars -}}
+{{ range $envVars }}
 - name: {{ .name }}
   value: {{ .value | quote }}
 {{- end }}
