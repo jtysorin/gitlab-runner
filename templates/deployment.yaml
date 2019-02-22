@@ -29,6 +29,8 @@ spec:
         image: {{ include "gitlab-runner.image" . }}
         env:
         {{ include "gitlab-runner.runner-env-vars" . | indent 10 }}
+          - name: HOME
+            value: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets
@@ -55,6 +57,8 @@ spec:
         command: ["/bin/bash", "/scripts/entrypoint"]
         env:
         {{ include "gitlab-runner.runner-env-vars" . | indent 10 }}
+          - name: HOME
+            value: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}
         livenessProbe:
           exec:
             command: ["/bin/bash", "/scripts/check-live"]

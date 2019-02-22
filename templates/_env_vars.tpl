@@ -11,11 +11,11 @@
 {{-     end -}}
 {{-   end -}}
 {{-   if not $found -}}
-{{-     $envVars = append $envVars (dict "name" "RUNNER_ENV" "value" .Values.runners.homeDir) -}}
+{{-     $envVars = append $envVars (dict "name" "RUNNER_ENV" "value" (printf "HOME=%s" .Values.runners.homeDir)) -}}
 {{-   end -}}
 {{-   $envVars = append $envVars (dict "name" "RUNNER_BUILDS_DIR" "value" .Values.runners.homeDir) -}}
 {{- else if .Values.runners.homeDir -}}
-{{-   $envVars = append $envVars (dict "name" "RUNNER_ENV" "value" .Values.runners.homeDir) -}}
+{{-   $envVars = append $envVars (dict "name" "RUNNER_ENV" "value" (printf "HOME=%s" .Values.runners.homeDir)) -}}
 {{-   $envVars = append $envVars (dict "name" "RUNNER_BUILDS_DIR" "value" .Values.runners.homeDir) -}}
 {{- end }}
 - name: CI_SERVER_URL
