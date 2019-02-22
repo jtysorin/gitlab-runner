@@ -30,7 +30,7 @@ spec:
         env:
         {{ include "gitlab-runner.runner-env-vars" . | indent 10 }}
           - name: HOME
-            value: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}
+            value: /home/gitlab-runner
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets
@@ -58,7 +58,7 @@ spec:
         env:
         {{ include "gitlab-runner.runner-env-vars" . | indent 10 }}
           - name: HOME
-            value: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}
+            value: /home/gitlab-runner
         livenessProbe:
           exec:
             command: ["/bin/bash", "/scripts/check-live"]
@@ -82,13 +82,13 @@ spec:
         - name: runner-secrets
           mountPath: /secrets
         - name: etc-gitlab-runner
-          mountPath: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}/.gitlab-runner
+          mountPath: /home/gitlab-runner/.gitlab-runner
         - name: scripts
           mountPath: /scripts
         {{- if .Values.certsSecretName }}
         - name: custom-certs
           readOnly: true
-          mountPath: {{ default "/home/gitlab-runner" .Values.runners.homeDir }}/.gitlab-runner/certs/
+          mountPath: /home/gitlab-runner/.gitlab-runner/certs/
         {{- end }}
         resources:
 {{ toYaml .Values.resources | indent 10 }}
