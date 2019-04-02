@@ -98,7 +98,7 @@ runners:
   ## Specify whether the runner should be locked to a specific project: true, false. Defaults to true.
   ##
   # locked: true
-  
+
   ## Specify the tags associated with the runner. Comma-separated list of tags.
   ##
   ## ref: https://docs.gitlab.com/ce/ci/runners/#using-tags
@@ -124,7 +124,7 @@ runners:
   ##
   ## If you want to use s3 based distributing caching:
   ## First of all you need to uncomment General settings and S3 settings sections.
-  ##  
+  ##
   ## Create a secret 's3access' containing 'accesskey' & 'secretkey'
   ## ref: https://aws.amazon.com/blogs/security/wheres-my-secret-access-key/
   ##
@@ -166,7 +166,7 @@ runners:
     # secretName: s3access
 
     ## GCS settings
-    # gcsBucketName: 
+    # gcsBucketName:
     ## Use this line for access using access-id and private-key
     # secretName: gcsaccess
     ## Use this line for access using google-application-credentials file
@@ -208,7 +208,11 @@ runners:
   ## Specify node labels for CI job pods assignment
   ## ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
   ##
-  # nodeSelector: {}
+
+  #  nodeSelector:
+  #    kops.k8s.io/instancegroup: gitlab-runners
+  #  tolerations:
+  #    dedicate: gitlab-runners:NoSchedule
 
   ## Configure environment variables that will be injected to the pods that are created while
   ## the build is running. These variables are passed as parameters, i.e. `--env "NAME=VALUE"`,
