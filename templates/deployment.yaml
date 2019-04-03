@@ -104,11 +104,6 @@ spec:
             {{- if .Values.runners.cache.secretName }}
             - secret:
                 name: {{ include "gitlab-runner.cache.secret" . }}
-                items:
-                  - key: accesskey
-                    path: s3-access-key
-                  - key: secretkey
-                    path: s3-secret-key
             {{-   end }}
             {{-   end }}
             {{-   if eq .Values.runners.cache.cacheType "gcs"}}
