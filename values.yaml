@@ -209,10 +209,13 @@ runners:
   ## ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
   ##
 
-  #  nodeSelector:
-  #    kops.k8s.io/instancegroup: gitlab-runners
-  #  tolerations:
-  #    dedicate: gitlab-runners:NoSchedule
+  ## nodeSelector:
+  ##   kops.k8s.io/instancegroup: gitlab-runners
+
+  ## Specify tolerations for Ci Jobs
+  ## ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
+  ## tolerations:
+  ##   dedicate: gitlab-runners:NoSchedule
 
   ## Configure environment variables that will be injected to the pods that are created while
   ## the build is running. These variables are passed as parameters, i.e. `--env "NAME=VALUE"`,
