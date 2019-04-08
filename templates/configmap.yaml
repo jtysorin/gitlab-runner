@@ -41,7 +41,7 @@ data:
     if ! sh /scripts/register-the-runner; then
       exit 1
     fi
-    
+
     cat >> /home/gitlab-runner/.gitlab-runner/config.toml <<-EOF
     {{- if .Values.runners.volumes }}
     {{- range .Values.runners.volumes }}

@@ -152,6 +152,17 @@ runners:
   ##   --from-literal=gcs-access-id="YourAccessID" \
   ##   --from-literal=gcs-private-key="YourPrivateKey"
   ## ref: https://kubernetes.io/docs/concepts/configuration/secret/
+
+  ## Specify any volumes you want to mounth inside the builder pod. from https://gitlab.com/gitlab-org/gitlab-runner/issues/2578#note_75726907
+  # volumes:
+  #   - type: "host_path"
+  #     name: "docker"
+  #     path: "/var/run/docker.sock"
+  #     mount_path: "/var/run/docker.sock"
+  #   - type: "pvc"
+  #     name: "my-pvc"
+  #     mount_path: "/path2"
+
   cache: {}
     ## General settings
     # cacheType: s3
