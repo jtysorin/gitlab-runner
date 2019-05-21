@@ -73,8 +73,8 @@ rbac:
   ##
   # serviceAccountName: default
   
-  ## Change the apiGroups to ['*''] to get access to ingress, deployments, jobs and crd for the gitlab runner.
-  apiGroups: "['']"
+  ## Add apiGroups with ['*'] get access to ingress, deployments, jobs and crd for the gitlab runner.
+  # apiGroups: ['*']
 
 ## Configure integrated Prometheus metrics exporter
 ## ref: https://docs.gitlab.com/runner/monitoring/#configuration-of-the-metrics-http-server
