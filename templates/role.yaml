@@ -9,7 +9,11 @@ metadata:
     release: "{{ .Release.Name }}"
     heritage: "{{ .Release.Service }}"
 rules:
-- apiGroups: {{ .Values.rbac.apiGroups }}
+- {{- if .Values.rbac.apiGroups }}
+  apiGroups: [{{ join ", " .Values.rbac.apiGroups }}]
+  {{- else }}
+  apiGroups: [""]
+  {{- end }}
   resources: ["*"]
   verbs: ["*"]
 {{- end -}}
