@@ -14,6 +14,12 @@ data:
     mkdir -p /home/gitlab-runner/.gitlab-runner/
     cp /scripts/config.toml /home/gitlab-runner/.gitlab-runner/
 
+    cat >> /home/gitlab-runner/.gitlab-runner/config.toml << EOF
+          [[runners.kubernetes.volumes.host_path]]
+            name = "var-run-docker-sock"
+            mount_path = "/var/run/docker.sock"
+    EOF
+
     # Register the runner
     if [[ -f /secrets/accesskey && -f /secrets/secretkey ]]; then
       export CACHE_S3_ACCESS_KEY=$(cat /secrets/accesskey)
