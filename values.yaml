@@ -44,7 +44,7 @@ unregisterRunners: true
 ## this is used to populate the /etc/gitlab-runner/certs directory
 ## ref: https://docs.gitlab.com/runner/configuration/tls-self-signed.html#supported-options-for-self-signed-certificates
 ##
-certsSecretName: gitlab-cert
+# certsSecretName: gitlab-cert
 
 ## Configure the maximum number of concurrent jobs
 ## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
@@ -227,6 +227,7 @@ runners:
   ## ref: https://docs.gitlab.com/runner/commands/#gitlab-runner-register
   ##
   # env:
+  #   DOCKER_HOST: "tcp://localhost:2375" ## ref: https://docs.gitlab.com/runner/executors/kubernetes.html#using-dockerdind
   #   NAME: VALUE
 
 
