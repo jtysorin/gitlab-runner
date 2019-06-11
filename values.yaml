@@ -1,3 +1,9 @@
+## Gitlab Runner Replicas
+##
+## Sets number of replicas to deploy
+##
+replicas: 5
+
 ## GitLab Runner Image
 ##
 ## By default it's using gitlab/gitlab-runner:alpine-v{VERSION}
@@ -49,7 +55,7 @@ unregisterRunners: true
 ## Configure the maximum number of concurrent jobs
 ## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
 ##
-concurrent: 20
+concurrent: 30
 
 ## Defines in seconds how often to check GitLab for a new builds
 ## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
