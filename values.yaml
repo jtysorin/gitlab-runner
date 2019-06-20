@@ -20,7 +20,7 @@ imagePullPolicy: IfNotPresent
 
 ## The Registration Token for adding new Runners to the GitLab Server. This must
 ## be retrieved from your GitLab Instance.
-## ref: https://docs.gitlab.com/ce/ci/runners/README.html
+## ref: https://docs.gitlab.com/ce/ci/runners/README.html#creating-and-registering-a-runner
 ##
 # runnerRegistrationToken: ""
 
@@ -98,7 +98,7 @@ runners:
   ## Specify whether the runner should be locked to a specific project: true, false. Defaults to true.
   ##
   # locked: true
-
+  
   ## Specify the tags associated with the runner. Comma-separated list of tags.
   ##
   ## ref: https://docs.gitlab.com/ce/ci/runners/#using-tags
@@ -124,7 +124,7 @@ runners:
   ##
   ## If you want to use s3 based distributing caching:
   ## First of all you need to uncomment General settings and S3 settings sections.
-  ##
+  ##  
   ## Create a secret 's3access' containing 'accesskey' & 'secretkey'
   ## ref: https://aws.amazon.com/blogs/security/wheres-my-secret-access-key/
   ##
@@ -152,17 +152,6 @@ runners:
   ##   --from-literal=gcs-access-id="YourAccessID" \
   ##   --from-literal=gcs-private-key="YourPrivateKey"
   ## ref: https://kubernetes.io/docs/concepts/configuration/secret/
-
-  ## Specify any volumes you want to mounth inside the builder pod. from https://gitlab.com/gitlab-org/gitlab-runner/issues/2578#note_75726907
-  # volumes:
-  #   - type: "host_path"
-  #     name: "docker"
-  #     path: "/var/run/docker.sock"
-  #     mount_path: "/var/run/docker.sock"
-  #   - type: "pvc"
-  #     name: "my-pvc"
-  #     mount_path: "/path2"
-
   cache: {}
     ## General settings
     # cacheType: s3
@@ -177,11 +166,11 @@ runners:
     # secretName: s3access
 
     ## GCS settings
-    # gcsBucketName:
+    # gcsBucketName: 
     ## Use this line for access using access-id and private-key
     # secretName: gcsaccess
     ## Use this line for access using google-application-credentials file
-    # secretName: google-application-credentials
+    # secretName: google-application-credential
 
   ## Build Container specific configuration
   ##
@@ -220,26 +209,6 @@ runners:
   ## ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
   ##
   # nodeSelector: {}
-
-  ## Specify pod labels for CI job pods
-  ##
-  # podLabels: {}
-
-  ## Specify annotations for job pods, useful for annotations such as iam.amazonaws.com/role
-  # podAnnotations: {}
-
-  ## Configure environment variables that will be injected to the pods that are created while
-  ## the build is running. These variables are passed as parameters, i.e. `--env "NAME=VALUE"`,
-  ## to `gitlab-runner register` command.
-  ##
-  ## Note that `envVars` (see below) are only present in the runner pod, not the pods that are
-  ## created for each build.
-  ##
-  ## ref: https://docs.gitlab.com/runner/commands/#gitlab-runner-register
-  ##
-  # env:
-  #   NAME: VALUE
-
 
 ## Configure resource requests and limits
 ## ref: http://kubernetes.io/docs/user-guide/compute-resources/
@@ -283,20 +252,13 @@ tolerations: []
 #   - name: RUNNER_EXECUTOR
 #     value: kubernetes
 
-## list of hosts and IPs that will be injected into the pod's hosts file
-hostAliases: []
-  # Example:
-  # - ip: "127.0.0.1"
-  #   hostnames:
-  #   - "foo.local"
-  #   - "bar.local"
-  # - ip: "10.1.2.3"
-  #   hostnames:
-  #   - "foo.remote"
-  #   - "bar.remote"
-
-## Annotations to be added to manager pod
-##
-podAnnotations: {}
-  # Example:
-  # iam.amazonaws.com/role: <my_role_arn>
+## HPA support for custom metrics:
+## This section enables runners to autoscale based on difined custom metrics. 
+## In order to use this functionalily, Need to enable a custom metrics API server by implementing "custom.metrics.k8s.io" using supported third party adapter
+## Example : https://github.com/directxman12/k8s-prometheus-adapter
+##   
+hpa: {}
+  # targetAverageValue: 400m
+  # metricName: gitlab_runner_jobs
+  # minReplicas: 1
+  # maxReplicas: 10
