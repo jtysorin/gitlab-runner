@@ -61,6 +61,10 @@ checkInterval: 30
 ##
 # logLevel:
 
+## Configure GitLab Runner's sentry dsn. Enables tracking of all system level errors to sentry.
+## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
+# sentryDSN: https://sentry.io
+
 ## For RBAC support:
 rbac:
   create: false
