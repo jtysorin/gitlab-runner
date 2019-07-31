@@ -84,6 +84,10 @@ metrics:
 ## Configuration for the Pods that that the runner launches for each new job
 ##
 runners:
+  ## Control the creation of the deployment and configmap
+  ##
+  # enabled: true
+
   ## Default container image to use for builds when none is specified
   ##
   image: ubuntu:16.04
