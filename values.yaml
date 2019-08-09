@@ -217,14 +217,14 @@ runners:
   ## ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
   ##
   # nodeSelector: {}
-  #   kind: stateful
+  #   kind: gitlab-runner
   #
 
   ## Specify tolerations for CI job pods assignment
   ## ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
   ##
   # tolerations: {}
-  #   "kind=stateful": NoSchedule
+  #   "kind=gitlab-runner": NoSchedule
 
   ## Specify pod labels for CI job pods
   ##
