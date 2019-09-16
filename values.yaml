@@ -320,7 +320,7 @@ podAnnotations: {}
 ## implementing "custom.metrics.k8s.io" using supported third party adapter
 ## Example: https://github.com/directxman12/k8s-prometheus-adapter
 ##
-#hpa: {}
+hpa: {}
   # minReplicas: 1
   # maxReplicas: 10
   # metrics:
