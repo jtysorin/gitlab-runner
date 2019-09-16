@@ -62,13 +62,21 @@ data:
   ## - config for the gitlab-runner binary in the main container
   ## - relocated by the startup-script to be identified automatically
   ##
+  {{- /* Initialize a temporary dictionary representation of config.toml */}}
+  {{- $config := dict }}
+  {{- $_ := set $config "concurrent" .Values.concurrent }}
+  {{- $_ := set $config "check_interval" .Values.checkInterval }}
+  {{- $_ := set $config "log_level" (.Values.logLevel | quote) }}
+  {{- if .Values.metrics.enabled }}
+  {{- $_ := set $config "listen_address" "[::]:9252" }}
+  {{- end }}
+
+  {{- /* Merge the provided config.toml into our existing */}}
+  {{- if hasKey .Values "config.toml" }}
+  {{- $_ := merge $config (index .Values "config.toml" | fromToml) }}
+  {{- end }}
   config.toml: |
-    concurrent = {{ .Values.concurrent }}
-    check_interval = {{ .Values.checkInterval }}
-    log_level = {{ default "info" .Values.logLevel | quote }}
-    {{- if .Values.metrics.enabled }}
-    listen_address = '[::]:9252'
-    {{- end }}
+    {{- $config | toToml | nindent 2 }}
 
   ## template-config.toml:
   ## - used by the register-the-runner script
