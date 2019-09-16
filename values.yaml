@@ -251,8 +251,23 @@ runners:
   ## ref: https://docs.gitlab.com/runner/commands/#gitlab-runner-register
   ##
   # env:
-  #   NAME: VALUE
+  #   DOCKER_HOST: tcp://localhost:2375
+  #   DOCKER_DRIVER: overlay2
+  #   DOCKER_TLS_CERTDIR: ""
 
+  ## Configure a file to be passed with the --template-config flag when
+  ## registering the runner with the register command. This provides further
+  ## control over the registration process and the config.toml file.
+  ## ref: https://docs.gitlab.com/runner/register/index.html#runners-configuration-template-file
+  ##
+  # template-config.toml: |
+  #   [[runners]]
+  #   [runners.kubernetes]
+  #     [runners.kubernetes.volumes]
+  #       [[runners.kubernetes.volumes.empty_dir]]
+  #         name = "empty_dir"
+  #         mount_path = "/path/to/empty_dir"
+  #         medium = "Memory"
 
 ## Configure resource requests and limits
 ## ref: http://kubernetes.io/docs/user-guide/compute-resources/
@@ -287,10 +302,12 @@ tolerations: []
   # - key: "node-role.kubernetes.io/worker"
   #   operator: "Exists"
 
-## Configure environment variables that will be present when the registration command runs
-## This provides further control over the registration process and the config.toml file
+## Configure additional environment variables that will be present when the
+## registration command runs. This provides further control over the
+## registration process and the config.toml file.
 ## ref: `gitlab-runner register --help`
 ## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html
+## ref: https://gitlab.com/gitlab-org/charts/gitlab-runner/blob/master/templates/_env_vars.tpl
 ##
 # envVars:
 #   - name: RUNNER_EXECUTOR

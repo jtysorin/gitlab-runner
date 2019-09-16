@@ -10,6 +10,7 @@ metadata:
 data:
   ## configure:
   ## - the entrypoint of the init container
+  ##
   configure: |
     #!/bin/sh
     set -e
@@ -17,11 +18,13 @@ data:
 
   ## startup-script:
   ## - the entrypoint of the main container
+  ##
   startup-script: |
     #!/bin/bash
     set -e
     mkdir -p /home/gitlab-runner/.gitlab-runner/
     cp /scripts/config.toml /home/gitlab-runner/.gitlab-runner/
+    cp /scripts/template-config.toml /home/gitlab-runner/.gitlab-runner/
 
     # Register the runner
     if [[ -f /secrets/accesskey && -f /secrets/secretkey ]]; then
@@ -58,6 +61,7 @@ data:
   ## config.toml:
   ## - config for the gitlab-runner binary in the main container
   ## - relocated by the startup-script to be identified automatically
+  ##
   config.toml: |
     concurrent = {{ .Values.concurrent }}
     check_interval = {{ .Values.checkInterval }}
@@ -66,12 +70,29 @@ data:
     listen_address = '[::]:9252'
     {{- end }}
 
+  ## template-config.toml:
+  ## - used by the register-the-runner script
+  ## - configure the runner in ways not possible with environment variables etc
+  ##
+  {{- if hasKey .Values.runners "template-config.toml" }}
+  {{- $template_config := index .Values.runners "template-config.toml" | fromToml }}
+  ## TECHNICAL NOTE: Here we could modify $template_config as this stage, both
+  ## allowing the chart user to provide some values while also doing something
+  ## ourselves.
+  ##
+  template-config.toml: |
+    {{- $template_config | toToml | nindent 2 }}
+  {{- end }}
+
   ## register-the-runner:
   ## - a helper script used by the startup-script
   ## - registers one kubernetes runner with the gitlab instance based on:
   ##   - specific .Values passed as command line arguments
   ##   - environment variables originating in _env_vars.tpl, which also side
   ##     loads entries from .Values.envVars
+  ##   - a template config to augment missing entries or those that could not be
+  ##     configured through environment variables or command line arguments.
+  ##
   register-the-runner: |
     #!/bin/bash
     MAX_REGISTER_ATTEMPTS=30
@@ -97,6 +118,9 @@ data:
         {{- if and (hasKey .Values.runners "runUntagged") .Values.runners.runUntagged }}
         --run-untagged=true \
         {{- end }}
+        {{- if hasKey .Values.runners "template-config.toml" }}
+        --template-config=template-config.toml \
+        {{- end }}
         --non-interactive
 
       retval=$?
@@ -114,6 +138,7 @@ data:
 
   ## check-live:
   ## - the liveness probe of the main container
+  ##
   check-live: |
     #!/bin/bash
     if /usr/bin/pgrep -f .*register-the-runner; then
