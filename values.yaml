@@ -67,7 +67,7 @@ checkInterval: 30
 ## Configure GitLab Runner's logging level. Available values are: debug, info, warn, error, fatal, panic
 ## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
 ##
-# logLevel:
+logLevel: "info"
 
 ## For RBAC support:
 rbac:
@@ -251,8 +251,23 @@ runners:
   ## ref: https://docs.gitlab.com/runner/commands/#gitlab-runner-register
   ##
   # env:
-  #   NAME: VALUE
+  #   DOCKER_HOST: tcp://localhost:2375
+  #   DOCKER_DRIVER: overlay2
+  #   DOCKER_TLS_CERTDIR: ""
 
+  ## Configure a file to be passed with the --template-config flag when
+  ## registering the runner with the register command. This provides further
+  ## control over the registration process and the config.toml file.
+  ## ref: https://docs.gitlab.com/runner/register/index.html#runners-configuration-template-file
+  ##
+  # template-config.toml: |
+  #   [[runners]]
+  #   [runners.kubernetes]
+  #     [runners.kubernetes.volumes]
+  #       [[runners.kubernetes.volumes.empty_dir]]
+  #         name = "empty_dir"
+  #         mount_path = "/path/to/empty_dir"
+  #         medium = "Memory"
 
 ## Configure resource requests and limits
 ## ref: http://kubernetes.io/docs/user-guide/compute-resources/
@@ -287,14 +302,32 @@ tolerations: []
   # - key: "node-role.kubernetes.io/worker"
   #   operator: "Exists"
 
-## Configure environment variables that will be present when the registration command runs
-## This provides further control over the registration process and the config.toml file
+## Configure additional environment variables that will be present when the
+## registration command runs. This provides further control over the
+## registration process and the config.toml file.
 ## ref: `gitlab-runner register --help`
 ## ref: https://docs.gitlab.com/runner/configuration/advanced-configuration.html
+## ref: https://gitlab.com/gitlab-org/charts/gitlab-runner/blob/master/templates/_env_vars.tpl
 ##
 # envVars:
 #   - name: RUNNER_EXECUTOR
 #     value: kubernetes
+
+## Configure the config.toml file directly, overriding values set indirectly
+## through other passed helm values listed below. Note that this file won't take
+## precidence over the envVars set above.
+##
+## Helm values and the config.toml values they map to in config.toml:
+## - concurrent      -> concurrent
+## - checkInterval   -> check_interval
+## - logLevel        -> log_level
+## - metrics.enabled -> listen_address = '[::]:9252'
+##
+## ref:
+## https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
+##
+# config.toml: |
+#   sentry_dsn = "https://<key>@sentry.io/<project>"
 
 ## list of hosts and IPs that will be injected into the pod's hosts file
 hostAliases: []
@@ -320,7 +353,7 @@ podAnnotations: {}
 ## implementing "custom.metrics.k8s.io" using supported third party adapter
 ## Example: https://github.com/directxman12/k8s-prometheus-adapter
 ##
-#hpa: {}
+hpa: {}
   # minReplicas: 1
   # maxReplicas: 10
   # metrics:

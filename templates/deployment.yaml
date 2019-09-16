@@ -21,7 +21,7 @@ spec:
         prometheus.io/port: '9252'
         {{- end }}
         {{- range $key, $value := .Values.podAnnotations }}
-        {{   $key }}: {{ $value | quote }}
+        {{ $key }}: {{ $value | quote }}
         {{- end }}
     spec:
       securityContext:
@@ -30,23 +30,23 @@ spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       initContainers:
       - name: configure
-        command: ['sh', '/config/configure']
+        command: ['sh', '/scripts/configure']
         image: {{ include "gitlab-runner.image" . }}
         imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
         env:
-        {{ include "gitlab-runner.runner-env-vars" . | indent 8 }}
+          {{- include "gitlab-runner.runner-env-vars" . | nindent 10 }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets
           readOnly: false
         - name: scripts
-          mountPath: /config
+          mountPath: /scripts
           readOnly: true
         - name: init-runner-secrets
           mountPath: /init-secrets
           readOnly: true
         resources:
-{{ toYaml .Values.resources | indent 10 }}
+          {{- .Values.resources | toYaml | nindent 10 }}
       serviceAccountName: {{ if .Values.rbac.create }}{{ include "gitlab-runner.fullname" . }}{{ else }}"{{ .Values.rbac.serviceAccountName }}"{{ end }}
       containers:
       - name: {{ include "gitlab-runner.fullname" . }}
@@ -60,7 +60,7 @@ spec:
         {{- end }}
         command: ["/bin/bash", "/scripts/entrypoint"]
         env:
-        {{ include "gitlab-runner.runner-env-vars" . | indent 8 }}
+          {{- include "gitlab-runner.runner-env-vars" . | nindent 10 }}
         livenessProbe:
           exec:
             command: ["/bin/bash", "/scripts/check-live"]
@@ -93,7 +93,7 @@ spec:
           mountPath: /home/gitlab-runner/.gitlab-runner/certs/
         {{- end }}
         resources:
-{{ toYaml .Values.resources | indent 10 }}
+          {{- .Values.resources | toYaml | nindent 10 }}
       volumes:
       - name: runner-secrets
         emptyDir:
@@ -129,19 +129,19 @@ spec:
       - name: scripts
         configMap:
           name: {{ include "gitlab-runner.fullname" . }}
-    {{- if .Values.affinity }}
+      {{- if .Values.affinity }}
       affinity:
-{{ toYaml .Values.affinity | indent 8 }}
-    {{- end }}
-    {{- if .Values.nodeSelector }}
+        {{- .Values.affinity | toYaml | nindent 8 }}
+      {{- end }}
+      {{- if .Values.nodeSelector }}
       nodeSelector:
-{{ toYaml .Values.nodeSelector | indent 8 }}
-    {{- end }}
-    {{- if .Values.tolerations }}
+        {{- .Values.nodeSelector | toYaml | nindent 8 }}
+      {{- end }}
+      {{- if .Values.tolerations }}
       tolerations:
-{{ toYaml .Values.tolerations | indent 8 }}
-    {{- end }}
-    {{- if .Values.hostAliases }}
+        {{- .Values.tolerations | toYaml | nindent 8 }}
+      {{- end }}
+      {{- if .Values.hostAliases }}
       hostAliases:
-{{ toYaml .Values.hostAliases | indent 8 }}
-    {{- end }}
+        {{- .Values.hostAliases | toYaml | nindent 8 }}
+      {{- end }}

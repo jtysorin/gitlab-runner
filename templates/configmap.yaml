@@ -8,11 +8,23 @@ metadata:
     release: "{{ .Release.Name }}"
     heritage: "{{ .Release.Service }}"
 data:
-  entrypoint: |
+  ## configure:
+  ## - the entrypoint of the init container
+  ##
+  configure: |
+    #!/bin/sh
+    set -e
+    cp /init-secrets/* /secrets
+
+  ## startup-script:
+  ## - the entrypoint of the main container
+  ##
+  startup-script: |
     #!/bin/bash
     set -e
     mkdir -p /home/gitlab-runner/.gitlab-runner/
     cp /scripts/config.toml /home/gitlab-runner/.gitlab-runner/
+    cp /scripts/template-config.toml /home/gitlab-runner/.gitlab-runner/
 
     # Register the runner
     if [[ -f /secrets/accesskey && -f /secrets/secretkey ]]; then
@@ -46,16 +58,49 @@ data:
     exec /entrypoint run --user=gitlab-runner \
       --working-directory=/home/gitlab-runner
 
+  ## config.toml:
+  ## - config for the gitlab-runner binary in the main container
+  ## - relocated by the startup-script to be identified automatically
+  ##
+  {{- /* Initialize a temporary dictionary representation of config.toml */}}
+  {{- $config := dict }}
+  {{- $_ := set $config "concurrent" .Values.concurrent }}
+  {{- $_ := set $config "check_interval" .Values.checkInterval }}
+  {{- $_ := set $config "log_level" (.Values.logLevel | quote) }}
+  {{- if .Values.metrics.enabled }}
+  {{- $_ := set $config "listen_address" "[::]:9252" }}
+  {{- end }}
+
+  {{- /* Merge the provided config.toml into our existing */}}
+  {{- if hasKey .Values "config.toml" }}
+  {{- $_ := merge $config (index .Values "config.toml" | fromToml) }}
+  {{- end }}
   config.toml: |
-    concurrent = {{ .Values.concurrent }}
-    check_interval = {{ .Values.checkInterval }}
-    log_level = {{ default "info" .Values.logLevel | quote }}
-    {{- if .Values.metrics.enabled }}
-    listen_address = '[::]:9252'
-    {{- end }}
-  configure: |
-    set -e
-    cp /init-secrets/* /secrets
+    {{- $config | toToml | nindent 2 }}
+
+  ## template-config.toml:
+  ## - used by the register-the-runner script
+  ## - configure the runner in ways not possible with environment variables etc
+  ##
+  {{- if hasKey .Values.runners "template-config.toml" }}
+  {{- $template_config := index .Values.runners "template-config.toml" | fromToml }}
+  ## TECHNICAL NOTE: Here we could modify $template_config as this stage, both
+  ## allowing the chart user to provide some values while also doing something
+  ## ourselves.
+  ##
+  template-config.toml: |
+    {{- $template_config | toToml | nindent 2 }}
+  {{- end }}
+
+  ## register-the-runner:
+  ## - a helper script used by the startup-script
+  ## - registers one kubernetes runner with the gitlab instance based on:
+  ##   - specific .Values passed as command line arguments
+  ##   - environment variables originating in _env_vars.tpl, which also side
+  ##     loads entries from .Values.envVars
+  ##   - a template config to augment missing entries or those that could not be
+  ##     configured through environment variables or command line arguments.
+  ##
   register-the-runner: |
     #!/bin/bash
     MAX_REGISTER_ATTEMPTS=30
@@ -81,6 +126,9 @@ data:
         {{- if and (hasKey .Values.runners "runUntagged") .Values.runners.runUntagged }}
         --run-untagged=true \
         {{- end }}
+        {{- if hasKey .Values.runners "template-config.toml" }}
+        --template-config=template-config.toml \
+        {{- end }}
         --non-interactive
 
       retval=$?
@@ -96,6 +144,9 @@ data:
 
     exit 0
 
+  ## check-live:
+  ## - the liveness probe of the main container
+  ##
   check-live: |
     #!/bin/bash
     if /usr/bin/pgrep -f .*register-the-runner; then
