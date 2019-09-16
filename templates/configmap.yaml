@@ -8,7 +8,16 @@ metadata:
     release: "{{ .Release.Name }}"
     heritage: "{{ .Release.Service }}"
 data:
-  entrypoint: |
+  ## configure:
+  ## - the entrypoint of the init container
+  configure: |
+    #!/bin/sh
+    set -e
+    cp /init-secrets/* /secrets
+
+  ## startup-script:
+  ## - the entrypoint of the main container
+  startup-script: |
     #!/bin/bash
     set -e
     mkdir -p /home/gitlab-runner/.gitlab-runner/
@@ -46,6 +55,9 @@ data:
     exec /entrypoint run --user=gitlab-runner \
       --working-directory=/home/gitlab-runner
 
+  ## config.toml:
+  ## - config for the gitlab-runner binary in the main container
+  ## - relocated by the startup-script to be identified automatically
   config.toml: |
     concurrent = {{ .Values.concurrent }}
     check_interval = {{ .Values.checkInterval }}
@@ -54,10 +66,12 @@ data:
     listen_address = '[::]:9252'
     {{- end }}
 
-  configure: |
-    set -e
-    cp /init-secrets/* /secrets
-
+  ## register-the-runner:
+  ## - a helper script used by the startup-script
+  ## - registers one kubernetes runner with the gitlab instance based on:
+  ##   - specific .Values passed as command line arguments
+  ##   - environment variables originating in _env_vars.tpl, which also side
+  ##     loads entries from .Values.envVars
   register-the-runner: |
     #!/bin/bash
     MAX_REGISTER_ATTEMPTS=30
@@ -98,6 +112,8 @@ data:
 
     exit 0
 
+  ## check-live:
+  ## - the liveness probe of the main container
   check-live: |
     #!/bin/bash
     if /usr/bin/pgrep -f .*register-the-runner; then
