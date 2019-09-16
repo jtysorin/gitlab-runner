@@ -1,4 +1,4 @@
-{{- if .Values.hpa}}
+{{- if .Values.hpa -}}
 apiVersion: autoscaling/v2beta1
 kind: HorizontalPodAutoscaler
 metadata:
@@ -12,5 +12,5 @@ spec:
   minReplicas: {{ default 1 .Values.hpa.minReplicas }}
   maxReplicas: {{ default 1 .Values.hpa.maxReplicas }}
   metrics:
-{{ toYaml .Values.hpa.metrics | indent 2 }}
-{{- end}}
+    {{- .Values.hpa.metrics | toYaml | nindent 2 }}
+{{- end }}

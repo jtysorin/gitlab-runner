@@ -53,9 +53,11 @@ data:
     {{- if .Values.metrics.enabled }}
     listen_address = '[::]:9252'
     {{- end }}
+
   configure: |
     set -e
     cp /init-secrets/* /secrets
+
   register-the-runner: |
     #!/bin/bash
     MAX_REGISTER_ATTEMPTS=30
