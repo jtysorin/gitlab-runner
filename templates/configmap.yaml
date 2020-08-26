@@ -99,8 +99,8 @@ data:
         --run-untagged=true \
         {{- end }}
         {{- if .Values.certsSecretName }}
-        --tls-cert-file /home/gitlab-runner/.gitlab-runner/certs/client.pem \
-        --tls-key-file /home/gitlab-runner/.gitlab-runner/certs/client-key.pem \
+        --tls-cert-file /home/gitlab-runner/.gitlab-runner/certs/tls.crt \
+        --tls-key-file /home/gitlab-runner/.gitlab-runner/certs/tls.key \
         {{- end }}
         {{- if and (hasKey .Values.runners "protected") .Values.runners.protected }}
         --access-level="ref_protected" \
