@@ -27,6 +27,8 @@
 {{ if .Values.runners.privileged }}
 - name: KUBERNETES_PRIVILEGED
   value: "true"
+- name: DOCKER_HOST
+  value: "tcp://localhost:2375/"
 {{ end }}
 - name: KUBERNETES_NAMESPACE
   value: {{ default .Release.Namespace .Values.runners.namespace | quote }}
