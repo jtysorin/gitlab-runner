@@ -156,6 +156,10 @@ rbac:
   ##
   # serviceAccountName: default
 
+  ## Auto-mount the service account token. You should disable it when you don't use Kubernetes execution mode, so the runner cannot access k8s API
+  ##
+  # serviceAccountAutomountToken: true
+
   ## Specify annotations for Service Accounts, useful for annotations such as eks.amazonaws.com/role-arn
   ##
   ## ref: https://docs.aws.amazon.com/eks/latest/userguide/specify-service-account-role.html
