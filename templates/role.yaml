@@ -29,4 +29,19 @@ rules:
   resources: {{ (default (list "*") .resources) | toJson }}
   verbs: {{ (default (list "*") .verbs) | toJson }}
 {{- end }}
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "create", "delete"]
+- apiGroups: [""]
+  resources: ["pods/exec"]
+  verbs: ["get", "create"]
+- apiGroups: [""]
+  resources: ["pods/attach"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["secrets", "configmaps"]
+  verbs: ["create", "update", "delete"]
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["create"]
 {{- end -}}
