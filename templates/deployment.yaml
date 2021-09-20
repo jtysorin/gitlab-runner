@@ -68,7 +68,7 @@ spec:
         - name: configmaps
           mountPath: /configmaps
           readOnly: true
-        - name: init-runner-secrets
+        - name: projected-secrets
           mountPath: /init-secrets
           readOnly: true
         {{- if .Values.certsSecretName }}
@@ -115,6 +115,9 @@ spec:
           mountPath: /home/gitlab-runner/.gitlab-runner
         - name: configmaps
           mountPath: /configmaps
+        - name: projected-secrets
+          mountPath: /projected-secrets
+          readOnly: true
         {{- if .Values.certsSecretName }}
         - name: custom-certs
           readOnly: true
@@ -129,7 +132,7 @@ spec:
       - name: etc-gitlab-runner
         emptyDir:
           medium: "Memory"
-      - name: init-runner-secrets
+      - name: projected-secrets
         projected:
           sources:
             {{- if .Values.runners.cache.cacheType }}
