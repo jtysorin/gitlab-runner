@@ -4,7 +4,6 @@ names:
   security-fix: Security fixes
   fix: Bug fixes
   maintenance: Maintenance
-  runner-distribution: GitLab Runner distribution
   documentation: Documentation changes
   other: Other changes
 order:
@@ -12,13 +11,9 @@ order:
 - security-fix
 - fix
 - maintenance
-- runner-distribution
 - documentation
 - other
 label_matchers:
-- labels:
-  - runner-distribution
-  scope: runner-distribution
 - labels:
   - feature::addition
   scope: new-feature
@@ -26,8 +21,14 @@ label_matchers:
   - security
   scope: security-fix
 - labels:
-  - bug
+  - type::bug
   scope: fix
+- labels:
+  - type::maintenance
+  scope: maintenance
+- labels:
+  - feature::enhancement
+  scope: maintenance
 - labels:
   - technical debt
   scope: maintenance
@@ -36,12 +37,6 @@ label_matchers:
   scope: maintenance
 - labels:
   - tooling::workflow
-  scope: maintenance
-- labels:
-  - feature::maintenance
-  scope: maintenance
-- labels:
-  - feature::enhancement
   scope: maintenance
 - labels:
   - documentation
