@@ -7,9 +7,6 @@ variables:
   GIT_CLONE_PATH: $CI_BUILDS_DIR/gitlab-runner
   STABLE_REPO_URL: https://charts.helm.sh/stable
 
-include:
-  - template: 'Workflows/MergeRequest-Pipelines.gitlab-ci.yml'
-
 stages:
 - test
 - release
