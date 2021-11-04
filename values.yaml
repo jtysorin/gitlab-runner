@@ -109,6 +109,19 @@ checkInterval: 30
 #preEntrypointScript: |
 #  echo "hello"
 
+## Specify whether the runner should allow web interactive session.
+## Defaults to false.
+##
+## ref: 
+##
+webInteractive:
+  enabled: true
+  # timeout: 1800
+  # target_port: 8093
+  # map_port: 9000
+  # listen_address: "0.0.0.0"
+  # advertise_address: ""
+
 ## For RBAC support:
 rbac:
   create: false
@@ -171,6 +184,12 @@ runners:
   # tpl: https://helm.sh/docs/howto/charts_tips_and_tricks/#using-the-tpl-function
   # runner configuration: https://docs.gitlab.com/runner/configuration/advanced-configuration.html
   config: |
+    {{- if .Values.webInteractive.enabled }}
+    [session_server]
+      session_timeout = {{ default 1800 .Values.webInteractive.timeout }}
+      listen_address = "{{ default "0.0.0.0" .Values.webInteractive.listen_address }}:{{ default 8093 .Values.webInteractive.target_port }}"
+      advertise_address = "{{ .Values.webInteractive.advertise_address }}:{{ default 9000 .Values.webInteractive.map_port }}"
+    {{- end }}
     [[runners]]
       [runners.kubernetes]
         namespace = "{{.Release.Namespace}}"
@@ -226,7 +245,7 @@ runners:
   # runUntagged: true
 
   ## Specify whether the runner should only run protected branches.
-  ## Defaults to False.
+  ## Defaults to false.
   ##
   ## ref: https://docs.gitlab.com/ee/ci/runners/#prevent-runners-from-revealing-sensitive-information
   ##

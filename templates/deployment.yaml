@@ -108,6 +108,11 @@ spec:
         ports:
         - name: metrics
           containerPort: 9252
+        {{- if .Values.webInteractive.enabled }}
+        - name: session-server
+          containerPort: {{ default 8093 .Values.webInteractive.target_port }}
+          protocol: TCP
+        {{- end }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets
