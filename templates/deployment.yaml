@@ -8,7 +8,11 @@ metadata:
     release: "{{ .Release.Name }}"
     heritage: "{{ .Release.Service }}"
 spec:
+  {{- if and .Values.webInteractive .Values.webInteractive.enabled (gt (default 1.0 .Values.replicas) 1.0) }}
+  replicas: {{ sub .Values.replicas 1 }}
+  {{- else }}
   replicas: {{ default 1 .Values.replicas }}
+  {{- end }}
   revisionHistoryLimit: {{ default 10 .Values.revisionHistoryLimit }}
   selector:
     matchLabels:
@@ -108,6 +112,11 @@ spec:
         ports:
         - name: metrics
           containerPort: 9252
+        {{- if and .Values.webInteractive .Values.webInteractive.enabled (eq (default 1.0 .Values.replicas) 1.0) }}
+        - name: session-server
+          containerPort: {{ default 8093 .Values.webInteractive.target_port }}
+          protocol: TCP
+        {{- end }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets

@@ -82,6 +82,12 @@ data:
     {{- if .Values.sentryDsn }}
     sentry_dsn = "{{ .Values.sentryDsn }}"
     {{- end }}
+    {{- if and .Values.webInteractive .Values.webInteractive.enabled }}
+    [session_server]
+      session_timeout = {{ default 1800 .Values.webInteractive.timeout }}
+      listen_address = "{{ default "0.0.0.0" .Values.webInteractive.listenAddress }}:{{ default 8093 .Values.webInteractive.internalPort }}"
+      advertise_address = "{{ include "gitlab-runner.fullname" . }}-server-session.{{ default .Release.Namespace .Values.runners.namespace }}.svc.cluster.local:{{ default 9000 .Values.webInteractive.externalPort }}"
+    {{- end }}
 
   {{ if .Values.runners.config }}
   config.template.toml: {{ tpl (toYaml .Values.runners.config) $ | indent 2 }}

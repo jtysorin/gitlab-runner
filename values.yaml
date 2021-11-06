@@ -109,6 +109,19 @@ checkInterval: 30
 #preEntrypointScript: |
 #  echo "hello"
 
+## Specify whether the runner should allow web interactive session.
+## Not activated by default.
+##
+## ref: 
+##
+webInteractive: {}
+  # enabled: true
+  # timeout: 1800
+  # internalPort: 8093
+  # externalPort: 9000
+  # listenAddress: "0.0.0.0"
+  # type: "LoadBalancer"
+
 ## For RBAC support:
 rbac:
   create: false
@@ -226,7 +239,7 @@ runners:
   # runUntagged: true
 
   ## Specify whether the runner should only run protected branches.
-  ## Defaults to False.
+  ## Defaults to false.
   ##
   ## ref: https://docs.gitlab.com/ee/ci/runners/#prevent-runners-from-revealing-sensitive-information
   ##
