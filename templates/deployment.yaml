@@ -78,6 +78,29 @@ spec:
         {{- end }}
         resources:
 {{ toYaml .Values.resources | indent 10 }}
+      {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
+      - name: session-server-ip
+        command: ['sh', '/configmaps/get-session-server-ip']
+        image: {{ include "gitlab-runner.ubuntu-image" . }}
+        imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
+        securityContext:
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - name: runner-secrets
+          mountPath: /secrets
+          readOnly: false
+        - name: configmaps
+          mountPath: /configmaps
+          readOnly: true
+        - name: init-runner-secrets
+          mountPath: /init-secrets
+          readOnly: true
+        - name: session-external-ip
+          mountPath: /session-external-ip
+          readOnly: false
+        resources:
+{{ toYaml .Values.resources | indent 10 }}
+      {{ end }}
       serviceAccountName: {{ if .Values.rbac.create }}{{ include "gitlab-runner.fullname" . }}{{ else }}"{{ .Values.rbac.serviceAccountName }}"{{ end }}
       containers:
       - name: {{ include "gitlab-runner.fullname" . }}
@@ -108,9 +131,19 @@ spec:
         ports:
         - name: {{ .Values.metrics.portName | quote }}
           containerPort: {{ .Values.metrics.port }}
+        {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
+        - name: session-server
+          containerPort: {{ default 8093 .Values.webInteractive.target_port }}
+          protocol: TCP
+        {{- end }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets
+        {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
+        - name: session-external-ip
+          mountPath: /session-external-ip
+          readOnly: true
+        {{- end }}
         - name: etc-gitlab-runner
           mountPath: /home/gitlab-runner/.gitlab-runner
         - name: configmaps
@@ -171,6 +204,9 @@ spec:
       - name: configmaps
         configMap:
           name: {{ include "gitlab-runner.fullname" . }}
+      - name: session-external-ip
+        emptyDir:
+          medium: "Memory"
     {{- if .Values.imagePullSecrets }}
       imagePullSecrets:
 {{ toYaml .Values.imagePullSecrets | indent 8 }}

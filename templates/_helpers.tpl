@@ -66,6 +66,15 @@ Define the image, using .Chart.AppVersion and GitLab Runner image as a default v
 {{- end -}}
 
 {{/*
+Define the image, using .Chart.AppVersion and GitLab Runner image as a default value
+*/}}
+{{- define "gitlab-runner.ubuntu-image" }}
+{{-   $appVersion := ternary "bleeding" (print "v" .Chart.AppVersion) (eq .Chart.AppVersion "bleeding") -}}
+{{-   $image := printf "gitlab/gitlab-runner:ubuntu-%s" $appVersion -}}
+{{-   default $image }}
+{{- end -}}
+
+{{/*
 Unregister runners on pod stop
 */}}
 {{- define "gitlab-runner.unregisterRunners" -}}
