@@ -12,7 +12,12 @@ data:
     #!/bin/bash
     set -e
     mkdir -p /home/gitlab-runner/.gitlab-runner/
+
+    {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
+    cp /session-external-ip/config.toml /home/gitlab-runner/.gitlab-runner/
+    {{- else }}
     cp /configmaps/config.toml /home/gitlab-runner/.gitlab-runner/
+    {{- end }}
 
     # Set up environment variables for cache
     if [[ -f /secrets/accesskey && -f /secrets/secretkey ]]; then
@@ -81,6 +86,12 @@ data:
     {{- end }}
     {{- if .Values.sentryDsn }}
     sentry_dsn = "{{ .Values.sentryDsn }}"
+    {{- end }}
+    {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
+    [session_server]
+      session_timeout = 1800
+      listen_address = "0.0.0.0:8093"
+      advertise_address = "SESSION_SERVER_IP:9000"
     {{- end }}
 
   {{ if .Values.runners.config }}
@@ -162,6 +173,38 @@ data:
     else
       exit 1
     fi
+  
+  {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
+  get-session-server-ip: |
+    #!/bin/bash
+    cp /configmaps/config.toml /session-external-ip/
+
+    APISERVER=https://kubernetes.default.svc \
+      && SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount \
+      && NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace) \
+      && TOKEN=$(cat ${SERVICEACCOUNT}/token) \
+      && CACERT=${SERVICEACCOUNT}/ca.crt \
+      && header="--header=Authorization: Bearer ${TOKEN}"
+
+    has_ip=false
+    while [ "$has_ip" = false ]; do
+      SERVICEIP=$(curl —-silent \
+        --cacert ${CACERT} \
+        --header "Authorization: Bearer ${TOKEN}" \
+        -X GET ${APISERVER}/api/v1/namespaces/$NAMESPACE/services/{{ include "gitlab-runner.fullname" . }}-server-session 2>/dev/null \
+        | grep "ip" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+')
+
+      if [ -z "$SERVICEIP" ]
+      then
+        echo "Service LoadBalancer External IP not yet available"
+        has_ip=false
+        sleep 5
+      else
+        has_ip=true
+        sed -i -e 's/SESSION_SERVER_IP/'${SERVICEIP}'/g' /session-external-ip/config.toml
+      fi
+    done
+  {{ end }}
 
   pre-entrypoint-script: |
 {{ .Values.preEntrypointScript | default "" | indent 4 }}
