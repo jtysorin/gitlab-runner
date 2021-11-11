@@ -1,0 +1,22 @@
+{{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "gitlab-runner.fullname" . }}-server-session
+  labels:
+    app: {{ include "gitlab-runner.fullname" . }}
+    chart: {{ include "gitlab-runner.chart" . }}
+    release: "{{ .Release.Name }}"
+    heritage: "{{ .Release.Service }}"
+  {{ if not .Values.rbac.clusterWideAccess -}}
+  namespace: {{ default .Release.Namespace .Values.runners.namespace | quote }}
+  {{- end }}
+spec:
+  selector:
+    app: {{ include "gitlab-runner.fullname" . }}
+  type: LoadBalancer
+  ports:
+  - protocol: TCP
+    port: {{ default 9000 .Values.webInteractive.externalPort }}
+    targetPort: {{ default 8093 .Values.webInteractive.internalPort }}
+{{- end }}
