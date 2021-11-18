@@ -89,9 +89,9 @@ data:
     {{- end }}
     {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
     [session_server]
-      session_timeout = 1800
-      listen_address = "0.0.0.0:8093"
-      advertise_address = "SESSION_SERVER_IP:9000"
+      session_timeout = {{ default 1800 .Values.webInteractive.timeout }}
+      listen_address = "0.0.0.0:{{ default 8093 .Values.webInteractive.internalPort }}"
+      advertise_address = "SESSION_SERVER_IP:{{ default 9000 .Values.webInteractive.externalPort }}"
     {{- end }}
 
   {{ if .Values.runners.config }}
