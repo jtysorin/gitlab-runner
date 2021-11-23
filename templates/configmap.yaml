@@ -14,7 +14,7 @@ data:
     mkdir -p /home/gitlab-runner/.gitlab-runner/
 
     {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
-    cp /session-external-ip/config.toml /home/gitlab-runner/.gitlab-runner/
+    cp /session-external-address/config.toml /home/gitlab-runner/.gitlab-runner/
     {{- else }}
     cp /configmaps/config.toml /home/gitlab-runner/.gitlab-runner/
     {{- end }}
@@ -175,9 +175,9 @@ data:
     fi
   
   {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
-  get-session-server-ip: |
+  get-session-server-address: |
     #!/bin/bash
-    cp /configmaps/config.toml /session-external-ip/
+    cp /configmaps/config.toml /session-external-address/
 
     APISERVER=https://kubernetes.default.svc \
       && SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount \
@@ -186,22 +186,31 @@ data:
       && CACERT=${SERVICEACCOUNT}/ca.crt \
       && header="--header=Authorization: Bearer ${TOKEN}"
 
-    has_ip=false
-    while [ "$has_ip" = false ]; do
+    has_address=false
+    while [ "$has_address" = false ]; do
       SERVICEIP=$(curl —-silent \
         --cacert ${CACERT} \
         --header "Authorization: Bearer ${TOKEN}" \
         -X GET ${APISERVER}/api/v1/namespaces/$NAMESPACE/services/{{ include "gitlab-runner.fullname" . }}-server-session 2>/dev/null \
-        | grep "ip" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+')
+        | grep '"ip":' | cut -d ":" -f2 | xargs)
 
-      if [ -z "$SERVICEIP" ]
+      # for aws, the hostname is available but not the external IP
+      SERVICEHOSTNAME=$(curl —-silent \
+        --cacert ${CACERT} \
+        --header "Authorization: Bearer ${TOKEN}" \
+        -X GET ${APISERVER}/api/v1/namespaces/$NAMESPACE/services/{{ include "gitlab-runner.fullname" . }}-server-session 2>/dev/null \
+        | grep '"hostname":' | cut -d ":" -f2 | xargs)
+
+      ADDRESS="${SERVICEHOSTNAME:-$SERVICEIP}"
+
+      if [ -z "$ADDRESS" ]
       then
-        echo "Service LoadBalancer External IP not yet available"
-        has_ip=false
+        echo "Service LoadBalancer External Address not yet available"
+        has_address=false
         sleep 5
       else
-        has_ip=true
-        sed -i -e 's/SESSION_SERVER_IP/'${SERVICEIP}'/g' /session-external-ip/config.toml
+        has_address=true
+        sed -i -e 's/SESSION_SERVER_IP/'${ADDRESS}'/g' /session-external-address/config.toml
       fi
     done
   {{ end }}

@@ -79,8 +79,8 @@ spec:
         resources:
 {{ toYaml .Values.resources | indent 10 }}
       {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
-      - name: session-server-ip
-        command: ['sh', '/configmaps/get-session-server-ip']
+      - name: session-server-address
+        command: ['sh', '/configmaps/get-session-server-address']
         image: {{ include "gitlab-runner.ubuntu-image" . }}
         imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
         securityContext:
@@ -95,8 +95,8 @@ spec:
         - name: init-runner-secrets
           mountPath: /init-secrets
           readOnly: true
-        - name: session-external-ip
-          mountPath: /session-external-ip
+        - name: session-external-address
+          mountPath: /session-external-address
           readOnly: false
         resources:
 {{ toYaml .Values.resources | indent 10 }}
@@ -140,8 +140,8 @@ spec:
         - name: runner-secrets
           mountPath: /secrets
         {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.webInteractive .Values.webInteractive.enabled }}
-        - name: session-external-ip
-          mountPath: /session-external-ip
+        - name: session-external-address
+          mountPath: /session-external-address
           readOnly: true
         {{- end }}
         - name: etc-gitlab-runner
@@ -204,7 +204,7 @@ spec:
       - name: configmaps
         configMap:
           name: {{ include "gitlab-runner.fullname" . }}
-      - name: session-external-ip
+      - name: session-external-address
         emptyDir:
           medium: "Memory"
     {{- if .Values.imagePullSecrets }}
