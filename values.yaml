@@ -112,6 +112,17 @@ checkInterval: 30
 #preEntrypointScript: |
 #  echo "hello"
 
+## Specify whether the runner should start the session server.
+## Defaults to false
+## ref: 
+##
+## When sessionServer is enabled, the securityContext.runAsUser MUST be set to 999
+sessionServer:
+  enabled: true
+  # timeout: 1800
+  # internalPort: 8093
+  # externalPort: 9000
+
 ## For RBAC support:
 rbac:
   create: false
@@ -341,7 +352,7 @@ runners:
   # runUntagged: true
 
   ## Specify whether the runner should only run protected branches.
-  ## Defaults to False.
+  ## Defaults to false.
   ##
   ## ref: https://docs.gitlab.com/ee/ci/runners/#prevent-runners-from-revealing-sensitive-information
   ##
