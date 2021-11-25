@@ -78,10 +78,27 @@ spec:
         {{- end }}
         resources:
 {{ toYaml .Values.resources | indent 10 }}
+#       {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+#       - name: get-session-server-address
+#         command: ['sh', '/configmaps/get-session-server-address']
+#         image: {{ include "gitlab-runner.ubuntu-image" . }}
+#         imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
+#         securityContext:
+#           allowPrivilegeEscalation: false
+#         volumeMounts:
+#         - name: runner-secrets
+#           mountPath: /secrets
+#           readOnly: false
+#         - name: configmaps
+#           mountPath: /configmaps
+#           readOnly: true
+#         resources:
+# {{ toYaml .Values.resources | indent 10 }}
+#       {{ end }}
       serviceAccountName: {{ if .Values.rbac.create }}{{ include "gitlab-runner.fullname" . }}{{ else }}"{{ .Values.rbac.serviceAccountName }}"{{ end }}
       containers:
       - name: {{ include "gitlab-runner.fullname" . }}
-        image: {{ include "gitlab-runner.image" . }}
+        image: {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}{{ include "gitlab-runner.ubuntu-image" . }}{{ else }}{{ include "gitlab-runner.image" . }}{{ end }}
         imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
         securityContext:
           allowPrivilegeEscalation: false
@@ -108,6 +125,11 @@ spec:
         ports:
         - name: {{ .Values.metrics.portName | quote }}
           containerPort: {{ .Values.metrics.port }}
+        {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+        - name: session-server
+          containerPort: {{ include "gitlab-runner.server-session-internal-port" . }}
+          protocol: TCP
+        {{- end }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets

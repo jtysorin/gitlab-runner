@@ -66,6 +66,42 @@ Define the image, using .Chart.AppVersion and GitLab Runner image as a default v
 {{- end -}}
 
 {{/*
+Define the ubuntu image, using .Chart.AppVersion and GitLab Runner image as a default value
+*/}}
+{{- define "gitlab-runner.ubuntu-image" }}
+{{-   $appVersion := ternary "bleeding" (print "v" .Chart.AppVersion) (eq .Chart.AppVersion "bleeding") -}}
+{{-   $image := printf "gitlab/gitlab-runner:ubuntu-%s" $appVersion -}}
+{{-   default $image }}
+{{- end -}}
+
+{{/*
+Define the server session timeout, using 1800 as a default value
+*/}}
+{{- define "gitlab-runner.server-session-timeout" }}
+{{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+{{-   default 1800 .Values.sessionServer.timeout }}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Define the server session external port, using 9000 as a default value
+*/}}
+{{- define "gitlab-runner.server-session-external-port" }}
+{{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+{{-   default 9000 .Values.sessionServer.externalPort }}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Define the server session external port, using 9000 as a default value
+*/}}
+{{- define "gitlab-runner.server-session-internal-port" }}
+{{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+{{-   default 8093 .Values.sessionServer.internalPort }}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Unregister runners on pod stop
 */}}
 {{- define "gitlab-runner.unregisterRunners" -}}
