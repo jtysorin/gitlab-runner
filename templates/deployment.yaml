@@ -81,7 +81,7 @@ spec:
       serviceAccountName: {{ if .Values.rbac.create }}{{ include "gitlab-runner.fullname" . }}{{ else }}"{{ .Values.rbac.serviceAccountName }}"{{ end }}
       containers:
       - name: {{ include "gitlab-runner.fullname" . }}
-        image: {{ include "gitlab-runner.image" . }}
+        image: {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}{{ include "gitlab-runner.ubuntu-image" . }}{{ else }}{{ include "gitlab-runner.image" . }}{{ end }}
         imagePullPolicy: {{ default "" .Values.imagePullPolicy | quote }}
         securityContext:
           allowPrivilegeEscalation: false
@@ -108,6 +108,11 @@ spec:
         ports:
         - name: {{ .Values.metrics.portName | quote }}
           containerPort: {{ .Values.metrics.port }}
+        {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+        - name: session-server
+          containerPort: {{ include "gitlab-runner.server-session-internal-port" . }}
+          protocol: TCP
+        {{- end }}
         volumeMounts:
         - name: runner-secrets
           mountPath: /secrets
