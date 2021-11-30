@@ -38,7 +38,7 @@ spec:
       schedulerName: {{ .Values.schedulerName }}
       {{- end }}
       securityContext:
-        runAsUser: {{ .Values.securityContext.runAsUser }}
+        runAsUser: {{ include "gitlab-runner.security-context-run-as-user" . }}
         {{- if .Values.securityContext.runAsGroup }}
         runAsGroup: {{ .Values.securityContext.runAsGroup }}
         {{- end}}

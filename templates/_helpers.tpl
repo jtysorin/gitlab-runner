@@ -102,6 +102,17 @@ Define the server session external port, using 9000 as a default value
 {{- end -}}
 
 {{/*
+Define the runAsUser value. When sessionServer is enabled and no user value defined, it defaults to 999
+*/}}
+{{- define "gitlab-runner.security-context-run-as-user" }}
+{{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled (eq .Values.securityContext.runAsUser 100.0) }}
+{{-   999 }}
+{{- else -}}
+{{-   .Values.securityContext.runAsUser }}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Unregister runners on pod stop
 */}}
 {{- define "gitlab-runner.unregisterRunners" -}}
