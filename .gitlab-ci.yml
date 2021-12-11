@@ -77,22 +77,13 @@ integration test:
   services:
   - name: registry.gitlab.com/gitlab-org/cluster-integration/test-utils/k3s-gitlab-ci/releases/v1.22.2-k3s2
     alias: k3s
-  before_script:
-  - curl -f k3s:8081 > k3s.yaml
-  - export KUBECONFIG=$(pwd)/k3s.yaml
-  - kubectl version
-  - kubectl cluster-info
-  - n=0; until ((n >= 60)); do kubectl -n default get serviceaccount default -o name && break; n=$((n + 1)); sleep 1; done; ((n < 60))
-  - kubectl apply -f scripts/nslookup_pod.yaml
-  - n=0; until ((n >= 60)); do kubectl get pods|grep nslookup|grep Completed && break; n=$((n + 1)); sleep 1; done; ((n < 60))
-  - kubectl logs nslookup
   script:
-  - "helm install -f values.yaml --set gitlabUrl=$CI_SERVER_URL,runnerRegistrationToken=$REGISTRATION_TOKEN $INTEGRATION_RUNNER_NAME ."
-  - n=0; until ((n >= 60)); do kubectl get pods|grep $INTEGRATION_RUNNER_NAME|grep Running|grep 1/1 && break; n=$((n + 1)); sleep 1; done; ((n < 60))
-  - kubectl logs $(kubectl get pods|grep $INTEGRATION_RUNNER_NAME|cut -d ' ' -f1)
+  - export KUBECONFIG=$(pwd)/$(curl -f k3s:8081 > k3s.yaml)
+  - bash -x scripts/integration_prepare.sh
+  - bash -x scripts/integration.sh
   after_script:
-  - helm uninstall $INTEGRATION_RUNNER_NAME
-  - n=0; until ((n >= 60)); if [[ $(kubectl get pods) == "" ]]; then break; fi; n=$((n + 1)); sleep 1; done; ((n < 60))
+  - export KUBECONFIG=$(pwd)/$(curl -f k3s:8081 > k3s.yaml)
+  - bash -x scripts/integration_cleanup.sh
 
 
 release development:
