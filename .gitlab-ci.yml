@@ -78,11 +78,13 @@ integration test:
   - name: registry.gitlab.com/gitlab-org/cluster-integration/test-utils/k3s-gitlab-ci/releases/v1.22.2-k3s2
     alias: k3s
   script:
-  - export KUBECONFIG="$(pwd)/$(curl -f k3s:8081 > k3s.yaml)"
+  - curl -f k3s:8081 > k3s.yaml
+  - export KUBECONFIG=$(pwd)/k3s.yaml
   - bash -x scripts/integration_prepare.sh
   - bash -x scripts/integration.sh
   after_script:
-  - export KUBECONFIG="$(pwd)/$(curl -f k3s:8081 > k3s.yaml)"
+  - curl -f k3s:8081 > k3s.yaml
+  - export KUBECONFIG=$(pwd)/k3s.yaml
   - bash -x scripts/integration_cleanup.sh
 
 
