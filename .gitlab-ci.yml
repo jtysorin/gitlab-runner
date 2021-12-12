@@ -80,12 +80,12 @@ integration test:
     alias: k3s
   script:
   - curl -o /usr/local/bin/kubectl https://storage.googleapis.com/kubernetes-release/release/v1.20.4/bin/linux/amd64/kubectl && chmod +x /usr/local/bin/kubectl
-  - curl -f k3s:8081 > k3s.yaml
+  - curl k3s:8081?service=k3s > k3s.yaml
   - export KUBECONFIG=$(pwd)/k3s.yaml
   - bash -x scripts/integration_prepare.sh
   - bash -x scripts/integration.sh
   after_script:
-  - curl -f k3s:8081 > k3s.yaml
+  - curl k3s:8081?service=k3s > k3s.yaml
   - export KUBECONFIG=$(pwd)/k3s.yaml
   - bash -x scripts/integration_cleanup.sh
 
