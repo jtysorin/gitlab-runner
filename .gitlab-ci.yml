@@ -76,9 +76,10 @@ integration test:
   - .rules:default
   stage: test
   services:
-  - name: registry.gitlab.com/gitlab-org/cluster-integration/test-utils/k3s-gitlab-ci/releases/v1.22.2-k3s2
+  - name: registry.gitlab.com/gitlab-org/cluster-integration/test-utils/k3s-gitlab-ci/releases/v1.16.7-k3s1
     alias: k3s
   script:
+  - curl -o /usr/local/bin/kubectl https://storage.googleapis.com/kubernetes-release/release/v1.20.4/bin/linux/amd64/kubectl && chmod +x /usr/local/bin/kubectl
   - curl -f k3s:8081 > k3s.yaml
   - export KUBECONFIG=$(pwd)/k3s.yaml
   - bash -x scripts/integration_prepare.sh
