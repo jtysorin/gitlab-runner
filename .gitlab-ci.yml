@@ -58,6 +58,7 @@ variables:
   GIT_CLONE_PATH: $CI_BUILDS_DIR/gitlab-runner
   STABLE_REPO_URL: https://charts.helm.sh/stable
   INTEGRATION_RUNNER_NAME: integration-test-$CI_COMMIT_SHORT_SHA
+  HELM_POD_RELEASE_LABEL: release=$INTEGRATION_RUNNER_NAME
 
 stages:
 - test
