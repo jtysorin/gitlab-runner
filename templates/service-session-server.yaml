@@ -12,6 +12,7 @@ metadata:
 spec:
   selector:
     app: {{ include "gitlab-runner.fullname" . }}
+    release: "{{ .Release.Name }}"
   type: LoadBalancer
   ports:
   - protocol: TCP

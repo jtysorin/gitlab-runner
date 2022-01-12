@@ -12,56 +12,21 @@ data:
     #!/bin/bash
     set -e
 
-    {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
-    # The server session address retrieval script is put at the beginning of the entrypoint script to not break 
-    # The handling of the TERM Signal by PID 1
-
-    # Retrieve server session address
-    cp /configmaps/config.toml /secrets/
-
-    APISERVER=https://kubernetes.default.svc \
-      && SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount \
-      && NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace) \
-      && TOKEN=$(cat ${SERVICEACCOUNT}/token) \
-      && CACERT=${SERVICEACCOUNT}/ca.crt \
-      && header="Authorization: Bearer ${TOKEN}"
-
-    has_address=false
-    while [ "${has_address}" = false ]; do
-      SERVICEIP=$(curl —-silent \
-        --cacert ${CACERT} \
-        --header "${header}" \
-        -X GET ${APISERVER}/api/v1/namespaces/${NAMESPACE}/services/{{ include "gitlab-runner.fullname" . }}-session-server 2>/dev/null \
-        | grep '"ip":' | cut -d ":" -f2 | xargs)
-
-      # for aws, the hostname is available but not the external IP
-      SERVICEHOSTNAME=$(curl —-silent \
-        --cacert ${CACERT} \
-        --header "${header}" \
-        -X GET ${APISERVER}/api/v1/namespaces/${NAMESPACE}/services/{{ include "gitlab-runner.fullname" . }}-session-server 2>/dev/null \
-        | grep '"hostname":' | cut -d ":" -f2 | xargs)
-
-      ADDRESS="${SERVICEHOSTNAME:-$SERVICEIP}"
-      
-      if [ -z "${ADDRESS}" ]
-      then
-        echo "Service LoadBalancer External Address not yet available"
-        has_address=false
-        sleep 5
-      else
-        has_address=true
-        sed -i -e "s/SESSION_SERVER_IP/${ADDRESS}/g" /secrets/config.toml
-      fi
-    done
-    {{ end }}
-
     mkdir -p /home/gitlab-runner/.gitlab-runner/
 
-    {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
-    cp /secrets/config.toml /home/gitlab-runner/.gitlab-runner/
-    {{- else }}
     cp /configmaps/config.toml /home/gitlab-runner/.gitlab-runner/
-    {{- end }}
+
+    {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+    quit() {
+      kill -TERM "$child"
+    }
+
+    trap quit QUIT TERM
+
+    sh /configmaps/get-session-server-info &
+    child=$!
+    wait "$child"
+    {{ end }}
 
     # Set up environment variables for cache
     if [[ -f /secrets/accesskey && -f /secrets/secretkey ]]; then
@@ -217,6 +182,48 @@ data:
     else
       exit 1
     fi
+
+  {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+  get-session-server-info: |
+    #!/bin/bash
+
+    APISERVER=https://kubernetes.default.svc \
+      && SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount \
+      && NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace) \
+      && TOKEN=$(cat ${SERVICEACCOUNT}/token) \
+      && CACERT=${SERVICEACCOUNT}/ca.crt \
+      && header="Authorization: Bearer ${TOKEN}"
+
+    SERVICEURL=${APISERVER}/api/v1/namespaces/${NAMESPACE}/services/{{ include "gitlab-runner.fullname" . }}-session-server
+
+    has_address=false
+    while [ "${has_address}" = false ]; do
+      SERVICEIP=$(curl —-silent \
+        --cacert ${CACERT} \
+        --header "${header}" \
+        -X GET ${SERVICEURL} 2>/dev/null \
+        | grep '"ip":' | cut -d ":" -f2 | xargs)
+
+      # for aws, the hostname is available but not the external IP
+      SERVICEHOSTNAME=$(curl —-silent \
+        --cacert ${CACERT} \
+        --header "${header}" \
+        -X GET ${SERVICEURL} 2>/dev/null \
+        | grep '"hostname":' | cut -d ":" -f2 | xargs)
+
+      ADDRESS="${SERVICEHOSTNAME:-$SERVICEIP}"
+      
+      if [ -z "${ADDRESS}" ]
+      then
+        echo "Service LoadBalancer External Address not yet available"
+        has_address=false
+        sleep 5
+      else
+        has_address=true
+        sed -i -e "s/SESSION_SERVER_IP/${ADDRESS}/g" /home/gitlab-runner/.gitlab-runner/config.toml
+      fi
+    done
+  {{ end }}
 
   pre-entrypoint-script: |
 {{ .Values.preEntrypointScript | default "" | indent 4 }}
