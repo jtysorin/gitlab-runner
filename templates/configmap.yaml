@@ -16,17 +16,17 @@ data:
 
     cp /configmaps/config.toml /home/gitlab-runner/.gitlab-runner/
 
-    {{ if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+    {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
     quit() {
       kill -TERM "$child"
     }
 
     trap quit QUIT TERM
 
-    sh /configmaps/get-session-server-info &
+    sh /configmaps/set-session-server-address &
     child=$!
     wait "$child"
-    {{ end }}
+    {{- end }}
 
     # Set up environment variables for cache
     if [[ -f /secrets/accesskey && -f /secrets/secretkey ]]; then
@@ -184,9 +184,10 @@ data:
     fi
 
   {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
-  get-session-server-info: |
+  set-session-server-address: |
     #!/bin/bash
 
+    {{- if (not .Values.sessionServer.loadBalancerIP) }}
     APISERVER=https://kubernetes.default.svc \
       && SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount \
       && NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace) \
@@ -223,6 +224,9 @@ data:
         sed -i -e "s/SESSION_SERVER_IP/${ADDRESS}/g" /home/gitlab-runner/.gitlab-runner/config.toml
       fi
     done
+    {{- else }}
+    sed -i -e "s/SESSION_SERVER_IP/{{ .Values.sessionServer.loadBalancerIP }}/g" /home/gitlab-runner/.gitlab-runner/config.toml
+    {{- end}}
   {{ end }}
 
   pre-entrypoint-script: |
