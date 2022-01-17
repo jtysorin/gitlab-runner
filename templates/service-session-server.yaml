@@ -14,6 +14,9 @@ spec:
     app: {{ include "gitlab-runner.fullname" . }}
     release: "{{ .Release.Name }}"
   type: LoadBalancer
+  {{- if .Values.sessionServer.publicIP }}
+  loadBalancerIP: {{ .Values.sessionServer.publicIP }}
+  {{- end }}
   ports:
   - protocol: TCP
     port: {{ include "gitlab-runner.server-session-external-port" . }}
