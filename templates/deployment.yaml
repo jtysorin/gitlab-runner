@@ -53,6 +53,7 @@ spec:
         {{- end}}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       serviceAccountName: {{ if .Values.rbac.create }}{{ include "gitlab-runner.fullname" . }}{{ else }}"{{ .Values.rbac.serviceAccountName }}"{{ end }}
+      automountServiceAccountToken: {{ if hasKey .Values.rbac "serviceAccountAutomountToken" }}{{ .Values.rbac.serviceAccountAutomountToken }}{{ else }}true{{ end }}
       containers:
       - name: {{ include "gitlab-runner.fullname" . }}
         image: {{ include "gitlab-runner.image" . }}
