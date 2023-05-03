@@ -182,5 +182,5 @@ spec:
 {{ toYaml .Values.hostAliases | indent 8 }}
     {{- end }}
     {{- if .Values.hostname }}
-      hostname: {{ toYaml .values.hostname }}
+      hostname: {{ toYaml .Values.hostname }}
     {{- end }}
