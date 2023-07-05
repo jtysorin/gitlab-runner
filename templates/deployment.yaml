@@ -114,6 +114,7 @@ spec:
             - secret:
                 name: {{ include "gitlab-runner.cache.secret" . }}
             {{- end }}
+            {{- if or .Values.runnerToken .Values.runnerRegistrationToken }}
             - secret:
                 name: {{ include "gitlab-runner.secret" . }}
                 items:
@@ -121,7 +122,7 @@ spec:
                     path: runner-registration-token
                   - key: runner-token
                     path: runner-token
-
+            {{- end }}
             {{- range .Values.secrets }}
             - secret:
 {{ toYaml . | indent 16 }}
