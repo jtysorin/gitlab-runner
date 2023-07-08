@@ -113,6 +113,12 @@ checkInterval: 30
 ##
 # sentryDsn:
 
+## A custom bash script that will be executed prior to the runner registration
+## gitlab-runner process
+#
+#preRegistrationScript: |
+#  echo "hello"
+
 ## A custom bash script that will be executed prior to the invocation
 ## gitlab-runner process
 #

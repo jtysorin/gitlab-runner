@@ -60,6 +60,11 @@ data:
       export CI_SERVER_TOKEN=$(cat /secrets/runner-token)
     fi
 
+    # Run pre-registration-script
+    if ! bash /configmaps/pre-registration-script; then
+      exit 1
+    fi
+
     # Register the runner
     if ! sh /configmaps/register-the-runner; then
       exit 1
@@ -204,5 +209,8 @@ data:
 
   pre-entrypoint-script: |
 {{ .Values.preEntrypointScript | default "" | indent 4 }}
+
+  pre-registration-script: |
+{{ .Values.preRegistrationScript | default "" | indent 4 }}
 
 {{ if not (empty .Values.configMaps) }}{{ toYaml .Values.configMaps | indent 2 }}{{ end }}
