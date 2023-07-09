@@ -116,8 +116,12 @@ checkInterval: 30
 ## A custom bash script that will be executed prior to the runner registration
 ## gitlab-runner process
 #
-#preRegistrationScript: |
-#  echo "hello"
+preRegistrationScript: |
+  echo "Executing pre-registration-script from .Values.preRegistrationScript"
+  if [ -z "${REGISTRATION_TOKEN+1}" ]
+  then
+    REGISTRATION_TOKEN=""
+  fi
 
 ## A custom bash script that will be executed prior to the invocation
 ## gitlab-runner process
