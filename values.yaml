@@ -117,11 +117,13 @@ checkInterval: 30
 ## gitlab-runner process
 #
 preRegistrationScript: |
-  echo "Executing pre-registration-script from .Values.preRegistrationScript"
-  if [ -z "${REGISTRATION_TOKEN+1}" ]
+  if [ -z "${CI_SERVER_TOKEN+1}" ]
   then
-    REGISTRATION_TOKEN=""
+    # https://gitlab.com/gitlab-org/charts/gitlab-runner/-/issues/462
+    echo "Setting CI_SERVER_TOKEN to empty string"
+    CI_SERVER_TOKEN=""
   fi
+
 
 ## A custom bash script that will be executed prior to the invocation
 ## gitlab-runner process
