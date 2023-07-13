@@ -119,7 +119,7 @@ checkInterval: 30
 #preRegistrationScript: |
 #  echo "hello"
 
-w
+
 ## A custom bash script that will be executed prior to the invocation
 ## gitlab-runner process
 #
