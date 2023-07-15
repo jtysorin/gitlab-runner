@@ -8,6 +8,7 @@ tests:
     set:
       image.tag: latest
       runnerToken: some-token
+      runnerRegistrationToken: some-registration-token
     template: deployment.yaml
     asserts:
       - isKind:
