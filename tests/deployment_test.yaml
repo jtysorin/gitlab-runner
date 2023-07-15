@@ -7,8 +7,8 @@ tests:
   - it: renders runner registration token secret
     set:
       image.tag: latest
-      runnerToken: some-token
-      runnerRegistrationToken: some-registration-token
+      runnerToken: someToken
+      runnerRegistrationToken: someRegistrationToken
     template: deployment.yaml
     asserts:
       - isKind:
