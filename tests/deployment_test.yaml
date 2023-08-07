@@ -6,8 +6,6 @@ templates:
 tests:
   - it: renders runner registration token secret
     set:
-      runnerToken: someToken
-      runnerRegistrationToken: someRegistrationToken
       image.tag: latest
     template: deployment.yaml
     asserts:
