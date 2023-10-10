@@ -62,7 +62,7 @@ imagePullPolicy: IfNotPresent
 ## ref: (we don't yet have docs for that, but we want to use existing token)
 ##
 # runnerToken: ""
-#
+
 
 ## Unregister all runners before termination
 ##
@@ -112,6 +112,13 @@ checkInterval: 30
 ## ref https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
 ##
 # sentryDsn:
+
+## A custom bash script that will be executed prior to the runner registration
+## gitlab-runner process
+#
+#preRegistrationScript: |
+#  echo "hello"
+
 
 ## A custom bash script that will be executed prior to the invocation
 ## gitlab-runner process
