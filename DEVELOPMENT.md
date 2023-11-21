@@ -10,3 +10,5 @@
     ```bash
     helm unittest .
     ```
+
+Note: pipeline integration tests require credentials to create resources. So a GitLab team member must start the pipeline who has sufficient permission. If you are a contributor and the integration tests fail for missing credentials, just ask your reviewer to kick off a new pipeline.
