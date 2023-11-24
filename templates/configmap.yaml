@@ -156,8 +156,7 @@ data:
         exit 1
       fi
 
-      sleep 5 &
-      wait
+      sleep 5
     done
 
     exit 0
