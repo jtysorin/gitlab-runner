@@ -17,7 +17,7 @@ data:
     mkdir -p ${CONFIG_PATH_FOR_INIT}
     cp /configmaps/config.toml ${CONFIG_PATH_FOR_INIT}
 
-    {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+    {{- if eq (include "gitlab-runner.isSessionServerAllowed" . ) "true" }}
     quit() {
       kill -TERM "$child"
     }
@@ -91,7 +91,7 @@ data:
     {{- if .Values.sentryDsn }}
     sentry_dsn = "{{ .Values.sentryDsn }}"
     {{- end }}
-    {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+    {{- if eq (include "gitlab-runner.isSessionServerAllowed" . ) "true" }}
     [session_server]
       session_timeout = {{ include "gitlab-runner.server-session-timeout" . }}
       listen_address = "0.0.0.0:{{ include "gitlab-runner.server-session-internal-port" . }}"
@@ -174,7 +174,7 @@ data:
 
     gitlab-runner verify -n "$name" -u "$url" 2>&1 | grep -E "is alive|is valid"
 
-  {{- if and (eq (default 1.0 .Values.replicas) 1.0) .Values.sessionServer .Values.sessionServer.enabled }}
+  {{- if eq (include "gitlab-runner.isSessionServerAllowed" . ) "true" }}
   set-session-server-address: |
     #!/bin/bash
 
