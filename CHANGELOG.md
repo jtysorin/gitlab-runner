@@ -1,3 +1,18 @@
+## v0.60.0 (2023-12-21)
+
+### New features
+
+- Update GitLab Runner version to v16.7.0
+
+### Bug fixes
+
+- Keep tag list for registration token !452
+- Keep tag list for registration token !452
+
+### Other changes
+
+- Allow user-defined deployment strategies for multi-replica deployments !427 (Thomas Spear @tspearconquest)
+
 ## v0.59.2 (2023-11-25)
 
 ### New features
