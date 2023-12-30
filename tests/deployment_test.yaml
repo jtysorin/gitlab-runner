@@ -25,6 +25,7 @@ tests:
                   path: runner-registration-token
                 - key: runner-token
                   path: runner-token
+
   - it: renders a deployment strategy
     set:
       strategy.rollingUpdate.maxSurge: 1
@@ -41,6 +42,17 @@ tests:
               maxSurge: 1
               maxUnavailable: 0
             type: RollingUpdate
+
+  - it: sets replicas to 0 when explicitly set to 0
+    set:
+      replicas: 0
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.replicas
+          value: 0
   - it: doesn't mount the secret by default
     template: deployment.yaml
     asserts:
@@ -51,6 +63,7 @@ tests:
           content:
             name: projected-secrets
           any: true
+
   - it: mounts the correct secret when secret name is explicitly set
     set:
       runners.secret: "{{ .Release.Name }}-secret"
