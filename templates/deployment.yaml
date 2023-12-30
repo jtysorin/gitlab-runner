@@ -17,7 +17,7 @@ metadata:
   {{- end }}
 spec:
   {{- if not .Values.hpa}}
-  replicas: {{ default 1 .Values.replicas }}
+  replicas: {{ .Values.replicas }}
   {{- end}}
   revisionHistoryLimit: {{ default 10 .Values.revisionHistoryLimit }}
   selector:
