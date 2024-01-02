@@ -52,3 +52,17 @@ tests:
       - equal:
           path: spec.replicas
           value: 0
+
+  # For apps/v1, a null value for replicas defaults to 1
+  - it: replicas is null if not set in values
+    set:
+      replicas: null
+    template: deployment.yaml
+    asserts:
+      - isAPIVersion:
+          of: apps/v1
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.replicas
+          value: null
