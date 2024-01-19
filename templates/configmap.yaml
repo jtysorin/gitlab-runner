@@ -104,6 +104,15 @@ data:
 
   register-the-runner: |
     #!/bin/bash
+    function signal_handler() {
+      if [ ! -d "/proc/$register_pid" ]; then
+        wait $register_pid
+      fi
+      exit
+    }
+    trap 'signal_handler' SIGQUIT
+    trap 'signal_handler' SIGINT
+
     MAX_REGISTER_ATTEMPTS=30
 
     # Reset/unset the not needed flags when an authentication token
@@ -135,8 +144,10 @@ data:
         {{- else if .Values.runners.configPath }}
         --template-config {{ .Values.runners.configPath }} \
         {{- end }}
-        --non-interactive
+        --non-interactive &
 
+      register_pid=$!
+      wait $register_pid
       retval=$?
 
       if [ ${retval} = 0 ]; then
