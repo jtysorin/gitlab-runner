@@ -41,3 +41,28 @@ tests:
               maxSurge: 1
               maxUnavailable: 0
             type: RollingUpdate
+
+  - it: sets replicas to 0 when explicitly set to 0
+    set:
+      replicas: 0
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.replicas
+          value: 0
+
+  # For apps/v1, a null value for replicas defaults to 1
+  - it: replicas is null if not set in values
+    set:
+      replicas: null
+    template: deployment.yaml
+    asserts:
+      - isAPIVersion:
+          of: apps/v1
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.replicas
+          value: null
