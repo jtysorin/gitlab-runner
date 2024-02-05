@@ -73,7 +73,7 @@ spec:
         command: ["/usr/bin/dumb-init", "--", "/bin/bash", "/configmaps/entrypoint"]
         {{- end }}
         env:
-        {{ include "gitlab-runner.runner-env-vars" . | indent 8 }}
+        {{- include "gitlab-runner.runner-env-vars" . | indent 8 }}
         livenessProbe:
           exec:
             command: ["/bin/bash", "/configmaps/check-live"]
