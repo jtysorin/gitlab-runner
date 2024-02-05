@@ -1,3 +1,13 @@
+## v0.61.1 (2024-02-05)
+
+### New features
+
+- Update GitLab Runner version to v16.8.0
+
+### Bug fixes
+
+- Fix non terminating runner in register loop !450
+
 ## v0.61.0 (2024-01-19)
 
 ### New features
