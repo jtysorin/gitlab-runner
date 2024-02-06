@@ -34,7 +34,11 @@ Create chart name and version as used by the chart label.
 Define the name of the secret containing the tokens
 */}}
 {{- define "gitlab-runner.secret" -}}
-{{- default (include "gitlab-runner.fullname" .) .Values.runners.secret -}}
+{{- if .Values.runners.secret -}}
+{{-   tpl .Values.runners.secret $ | quote -}}
+{{- else -}}
+{{-   include "gitlab-runner.fullname" $ -}}
+{{- end -}}
 {{- end -}}
 
 {{/*

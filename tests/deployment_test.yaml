@@ -25,6 +25,7 @@ tests:
                   path: runner-registration-token
                 - key: runner-token
                   path: runner-token
+
   - it: renders a deployment strategy
     set:
       strategy.rollingUpdate.maxSurge: 1
@@ -66,3 +67,35 @@ tests:
       - equal:
           path: spec.replicas
           value: null
+
+  - it: doesn't mount the secret by default
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - notContains:
+          path: spec.template.spec.volumes
+          content:
+            name: projected-secrets
+          any: true
+
+  - it: mounts the correct secret when secret name is explicitly set
+    set:
+      runners.secret: "{{ .Release.Name }}-secret"
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: projected-secrets
+            projected:
+              sources:
+                - secret:
+                    name: RELEASE-NAME-secret
+                    items:
+                      - key: runner-registration-token
+                        path: runner-registration-token
+                      - key: runner-token
+                        path: runner-token
