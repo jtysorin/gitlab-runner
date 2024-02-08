@@ -568,6 +568,9 @@ deploymentAnnotations: {}
 deploymentLabels: {}
   # Example:
   # owner.team: <my_cool_team>
+  
+## Set hostname for runner pods
+#hostname: my-gitlab-runner
 
 ## Annotations to be added to manager pod
 ##
