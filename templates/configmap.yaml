@@ -104,7 +104,7 @@ data:
 
   register-the-runner: |
     #!/bin/bash
-    function signal_handler() {
+    signal_handler() {
       if [ ! -d "/proc/$register_pid" ]; then
         wait $register_pid
       fi
