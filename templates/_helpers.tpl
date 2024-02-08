@@ -117,3 +117,11 @@ is an authentication token or not
 {{- end -}}
 {{- $isAuthToken -}}
 {{- end -}}
+
+{{/*
+Define if session server can be enabled by checking
+if the number of replicas is eq to 1
+*/}}
+{{- define "gitlab-runner.isSessionServerAllowed" -}}
+{{- and (eq (default 1 .Values.replicas) 1) .Values.sessionServer .Values.sessionServer.enabled -}}
+{{- end -}}
