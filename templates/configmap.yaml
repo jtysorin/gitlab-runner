@@ -169,10 +169,7 @@ data:
       exit 1
     fi
 
-    name=$(awk -F'"' '/^  name = ".*"/ { print $2 }' "${HOME%/root}/.gitlab-runner/config.toml")
-    url=$(awk -F'"' '/^  url = ".*"/ { print $2 }' "${HOME%/root}/.gitlab-runner/config.toml")
-
-    gitlab-runner verify -n "$name" -u "$url" 2>&1 | grep -E "is alive|is valid"
+    awk -F'"' '/^  name = ".*"/ { print $2 }' "${HOME%/root}/.gitlab-runner/config.toml" | xargs -I{} gitlab-runner verify -n {} 2>&1 | grep -E "is alive|is valid"
 
   {{- if eq (include "gitlab-runner.isSessionServerAllowed" . ) "true" }}
   set-session-server-address: |
