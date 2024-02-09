@@ -1,3 +1,13 @@
+## v0.61.2 (2024-02-09)
+
+### New features
+
+- Update GitLab Runner version to v16.8.0
+
+### Bug fixes
+
+- Remove function keyword in register script !461
+
 ## v0.61.1 (2024-02-05)
 
 ### New features
