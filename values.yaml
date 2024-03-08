@@ -118,6 +118,11 @@ checkInterval: 30
 ##
 # sentryDsn:
 
+## Configure GitLab Runner's maximum connection age for TLS keepalive connections.
+## ref https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-global-section
+##
+# connectionMaxAge: "15m"
+
 ## A custom bash script that will be executed prior to the invocation of the
 ## gitlab-runner process
 #
