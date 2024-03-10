@@ -78,7 +78,7 @@ tests:
           of: Deployment
       - equal:
           path: spec.replicas
-          value: 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+          value: 1
   - it: doesn't mount the secret by default
     template: deployment.yaml
     asserts:
@@ -130,3 +130,12 @@ tests:
           path: spec.template.spec.containers[0].lifecycle.preStop.exec.command[2]
           value: 'echo "got SIGINT signal, waiting for 10 seconds..."; sleep 10; echo "shutting down..."'
 
+
+  - it: uses custom serviceAccountName
+    set:
+      serviceAccount.name: existing-custom-service-account
+    template: deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.serviceAccountName
+          value: existing-custom-service-account
