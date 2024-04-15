@@ -328,10 +328,12 @@ runners:
   #
   # tpl: https://helm.sh/docs/howto/charts_tips_and_tricks/#using-the-tpl-function
   # runner configuration: https://docs.gitlab.com/runner/configuration/advanced-configuration.html
+  # Kubernetes executor configuration: https://docs.gitlab.com/runner/executors/kubernetes/
   config: |
     [[runners]]
       [runners.kubernetes]
         namespace = "{{.Release.Namespace}}"
+        service_account = "{{ .Release.Name }}"
         image = "alpine"
 
   ## Absolute path for an existing runner configuration file
