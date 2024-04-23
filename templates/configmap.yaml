@@ -178,7 +178,7 @@ data:
     fi
 
     status=0
-    verify_output=$(awk -F'"' '/^  name = ".*"/ { print $2 }' "${CONFIG_PATH_FOR_INIT}/config.toml" | xargs -I{} timeout "${VERIFY_TIMEOUT}" gitlab-runner verify -n {} 2>&1) || status=$?
+    verify_output=$(awk -F'"' '/^  name = ".*"/ { print $2 }' "${CONFIG_PATH_FOR_INIT}/config.toml" | timeout "${VERIFY_TIMEOUT}" xargs -I{} gitlab-runner verify -n {} 2>&1) || status=$?
 
     # timeout exit code is 143 with busybox, and 124 with coreutils
     if (( status == 143 )) || (( status == 124 )) ; then
