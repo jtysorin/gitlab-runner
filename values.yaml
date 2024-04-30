@@ -155,6 +155,7 @@ rbac:
   create: false
   ## Define the generated serviceAccountName when create is set to true
   ## It defaults to "gitlab-runner.fullname" if not provided
+  ## DEPRECATED: Please use `serviceAccount.name` instead
   generatedServiceAccountName: ""
 
   ## Define list of rules to be added to the rbac role permissions.
