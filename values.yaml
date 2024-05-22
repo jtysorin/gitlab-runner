@@ -382,8 +382,14 @@ runners:
   ##
   # protected: true
 
-  ## The name of the secret containing runner-token and runner-registration-token
-  # secret: gitlab-runner
+  ## The name of the secret containing the runner-token or runner-registration-token
+  secret: 
+    ## Specify whether an existing secret in the cluster should be referenced or create a new secret
+    useExistingSecret: false
+    ## Name of the secret
+    name: gitlab-runner
+    ## Specifies whether existing secret contains new auth token or deprecated registration token 
+    hasAuthToken: true
 
   ## Distributed runners caching
   ## ref: https://docs.gitlab.com/runner/configuration/autoscale.html#distributed-runners-caching

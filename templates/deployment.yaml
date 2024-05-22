@@ -124,7 +124,7 @@ spec:
       - name: etc-gitlab-runner
         emptyDir:
           medium: "Memory"
-      {{- if or (include "gitlab-runner.cache.secret" .) .Values.runnerRegistrationToken .Values.runnerToken .Values.secrets .Values.runners.secret }}
+      {{- if or (include "gitlab-runner.cache.secret" .) .Values.runnerRegistrationToken .Values.runnerToken .Values.secrets .Values.runners.secret.useExistingSecret }}
       - name: projected-secrets
         projected:
           sources:
@@ -132,14 +132,18 @@ spec:
             - secret:
                 name: {{ include "gitlab-runner.cache.secret" . }}
             {{- end }}
-            {{- if  or .Values.runnerRegistrationToken .Values.runnerToken .Values.runners.secret }}
+            {{- if or .Values.runnerRegistrationToken .Values.runnerToken .Values.runners.secret.useExistingSecret }}
             - secret:
                 name: {{ include "gitlab-runner.secret" . }}
                 items:
-                  - key: runner-registration-token
-                    path: runner-registration-token
+                  {{- if eq (include "gitlab-runner.isRunnerToken" . ) "true" }}
                   - key: runner-token
                     path: runner-token
+                  {{- end }}
+                  {{- if eq (include "gitlab-runner.isRegistrationToken" . ) "true" }}
+                  - key: runner-registration-token
+                    path: runner-registration-token                  
+                  {{- end }}
             {{- end }}
             {{- range .Values.secrets }}
             - secret:

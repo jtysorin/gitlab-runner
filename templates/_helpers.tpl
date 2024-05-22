@@ -45,12 +45,25 @@ Define the name of the service account
 Define the name of the secret containing the tokens
 */}}
 {{- define "gitlab-runner.secret" -}}
-{{- if .Values.runners.secret -}}
-{{-   tpl .Values.runners.secret $ | quote -}}
+{{- if .Values.runners.secret.name -}}
+{{-   tpl .Values.runners.secret.name $ | quote -}}
 {{- else -}}
 {{-   include "gitlab-runner.fullname" $ -}}
 {{- end -}}
 {{- end -}}
+
+{{/*
+Define bools to control, whether a runnerToken or registrationToken should be used
+*/}}
+{{- define "gitlab-runner.isRunnerToken" -}}
+{{- $isRunnerToken := or (and .Values.runners.secret.useExistingSecret .Values.runners.secret.hasAuthToken) (and (not .Values.runners.secret.useExistingSecret) .Values.runnerToken) -}}
+{{ $isRunnerToken }}
+{{- end -}}
+{{- define "gitlab-runner.isRegistrationToken" -}}
+{{- $isRegistrationToken := or (and .Values.runners.secret.useExistingSecret (not .Values.runners.secret.hasAuthToken)) (and (not .Values.runners.secret.useExistingSecret) .Values.runnerRegistrationToken) -}}
+{{ $isRegistrationToken }}
+{{- end -}}
+
 
 {{/*
 Define the name of the s3 cache secret
