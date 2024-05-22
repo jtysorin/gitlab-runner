@@ -139,8 +139,7 @@ spec:
                   {{- if eq (include "gitlab-runner.isRunnerToken" . ) "true" }}
                   - key: runner-token
                     path: runner-token
-                  {{- end }}
-                  {{- if eq (include "gitlab-runner.isRegistrationToken" . ) "true" }}
+                  {{- else if eq (include "gitlab-runner.isRegistrationToken" . ) "true" }}
                   - key: runner-registration-token
                     path: runner-registration-token                  
                   {{- end }}

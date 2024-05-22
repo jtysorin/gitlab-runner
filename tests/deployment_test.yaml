@@ -27,7 +27,7 @@ tests:
   - it: renders runner token secret, when set
     set:
       image.tag: latest
-      runnerToken: "MY_REGISTRATION_TOKEN"
+      runnerToken: "MY_RUNNER_TOKEN"
     template: deployment.yaml
     asserts:
       - isKind:

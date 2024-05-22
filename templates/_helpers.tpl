@@ -56,12 +56,12 @@ Define the name of the secret containing the tokens
 Define bools to control, whether a runnerToken or registrationToken should be used
 */}}
 {{- define "gitlab-runner.isRunnerToken" -}}
-{{- $isRunnerToken := or (and .Values.runners.secret.useExistingSecret .Values.runners.secret.hasAuthToken) (and (not .Values.runners.secret.useExistingSecret) .Values.runnerToken) -}}
-{{ $isRunnerToken }}
+{{- $isRunnerToken := or (and .Values.runners.secret.useExistingSecret .Values.runners.secret.hasAuthToken) (and .Values.runnerToken (not .Values.runners.secret.useExistingSecret)) -}}
+{{- $isRunnerToken -}}
 {{- end -}}
 {{- define "gitlab-runner.isRegistrationToken" -}}
-{{- $isRegistrationToken := or (and .Values.runners.secret.useExistingSecret (not .Values.runners.secret.hasAuthToken)) (and (not .Values.runners.secret.useExistingSecret) .Values.runnerRegistrationToken) -}}
-{{ $isRegistrationToken }}
+{{- $isRegistrationToken := or (and .Values.runners.secret.useExistingSecret (not .Values.runners.secret.hasAuthToken)) (and .Values.runnerRegistrationToken (not .Values.runners.secret.useExistingSecret)) -}}
+{{- $isRegistrationToken -}}
 {{- end -}}
 
 

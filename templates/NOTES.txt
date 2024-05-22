@@ -34,3 +34,19 @@ Runner namespace {{ $runnerNamespace }} was found in runners.config template.
 #############################################################################################
 {{- end }}
 {{- end }}
+
+{{- if and .Values.runnerRegistrationToken .Values.runnerToken (not .Values.runners.secret.useExistingSecret) }}
+#############################################################################################
+## WARNING: You set the runnerRegistrationToken and a runnerToken. The runner will use the ##
+## runnerToken and ignore runnerRegistrationToken                                          ##
+#############################################################################################
+{{- end }}
+
+
+{{- if and (or .Values.runnerRegistrationToken .Values.runnerToken) .Values.runners.secret.useExistingSecret }}
+#############################################################################################
+## WARNING: You chose to use an existing Secret in the cluster, but also set a             ##
+## runnerRegistrationToken and / or a runnerToken. The runner will use the existing secret ##
+## and ignore the tokens passed as values.                                                 ##
+#############################################################################################
+{{- end }}
