@@ -59,7 +59,7 @@ imagePullPolicy: IfNotPresent
 
 ## The Runner Token for adding new Runners to the GitLab Server. This must
 ## be retrieved from your GitLab instance. It is the token of an already registered runner.
-## ref: (we don't have docs for that yet, but we want to use an existing token)
+## ref: https://docs.gitlab.com/runner/register/#register-with-a-runner-authentication-token
 ##
 # runnerToken: ""
 #
@@ -392,8 +392,14 @@ runners:
   ##
   # protected: true
 
-  ## The name of the secret containing runner-token and runner-registration-token
-  # secret: gitlab-runner
+  ## The name of the secret containing the runner-token or runner-registration-token
+  secret: 
+    ## Specify whether an existing secret in the cluster should be referenced or create a new secret
+    useExistingSecret: false
+    ## Name of the secret (existing or created)
+    # name: gitlab-runner
+    ## Specifies whether existing secret contains new auth token or deprecated registration token 
+    hasAuthToken: true
 
   ## Distributed runners caching
   ## ref: https://docs.gitlab.com/runner/configuration/autoscale.html#distributed-runners-caching

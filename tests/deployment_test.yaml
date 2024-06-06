@@ -4,7 +4,7 @@ templates:
   - configmap.yaml
   - secrets.yaml
 tests:
-  - it: renders runner registration token secret
+  - it: renders runner registration token secret, when set
     set:
       image.tag: latest
       runnerRegistrationToken: "MY_REGISTRATION_TOKEN"
@@ -23,6 +23,46 @@ tests:
               items:
                 - key: runner-registration-token
                   path: runner-registration-token
+
+  - it: renders runner token secret, when set
+    set:
+      image.tag: latest
+      runnerToken: "MY_RUNNER_TOKEN"
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.template.spec.volumes[2].name
+          value: projected-secrets
+      - equal:
+          path: spec.template.spec.volumes[2].projected.sources[0]
+          value:
+            secret:
+              name: RELEASE-NAME-gitlab-runner
+              items:
+                - key: runner-token
+                  path: runner-token
+
+  - it: uses existing secret, even if runnerToken is given
+    set:
+      image.tag: latest
+      runnerToken: "MY_REGISTRATION_TOKEN"
+      runners.secret.useExistingSecret: true
+      runners.secret.name: "existingsecret"
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.template.spec.volumes[2].name
+          value: projected-secrets
+      - equal:
+          path: spec.template.spec.volumes[2].projected.sources[0]
+          value:
+            secret:
+              name: existingsecret
+              items:
                 - key: runner-token
                   path: runner-token
 
@@ -90,9 +130,10 @@ tests:
             name: projected-secrets
           any: true
 
-  - it: mounts the correct secret when secret name is explicitly set
+  - it: mounts the correct secret when secret name is explicitly set, assuming a runnerToken per default
     set:
-      runners.secret: "{{ .Release.Name }}-secret"
+      runners.secret.useExistingSecret: "true" 
+      runners.secret.name: "{{ .Release.Name }}-secret"
     template: deployment.yaml
     asserts:
       - isKind:
@@ -106,7 +147,5 @@ tests:
                 - secret:
                     name: RELEASE-NAME-secret
                     items:
-                      - key: runner-registration-token
-                        path: runner-registration-token
                       - key: runner-token
                         path: runner-token
