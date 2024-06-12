@@ -78,7 +78,7 @@ tests:
           of: Deployment
       - equal:
           path: spec.replicas
-          value: 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+          value: 1
   - it: doesn't mount the secret by default
     template: deployment.yaml
     asserts:
@@ -110,3 +110,12 @@ tests:
                         path: runner-registration-token
                       - key: runner-token
                         path: runner-token
+
+  - it: uses custom serviceAccountName
+    set:
+      serviceAccount.name: existing-custom-service-account
+    template: deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.serviceAccountName
+          value: existing-custom-service-account
