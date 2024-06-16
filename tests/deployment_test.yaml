@@ -110,3 +110,23 @@ tests:
                         path: runner-registration-token
                       - key: runner-token
                         path: runner-token
+  - it: render lifecycle options preStop command in the deployment
+    set:
+      deploymentLifecycle:
+        preStop:
+          exec:
+            command: ['/bin/sh','-c','echo "got SIGINT signal, waiting for 10 seconds..."; sleep 10; echo "shutting down..."']
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - equal:
+          path: spec.template.spec.containers[0].lifecycle.preStop.exec.command[0]
+          value: '/bin/sh'
+      - equal:
+          path: spec.template.spec.containers[0].lifecycle.preStop.exec.command[1]
+          value: '-c'
+      - equal:
+          path: spec.template.spec.containers[0].lifecycle.preStop.exec.command[2]
+          value: 'echo "got SIGINT signal, waiting for 10 seconds..."; sleep 10; echo "shutting down..."'
+
