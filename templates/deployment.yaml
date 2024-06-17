@@ -72,6 +72,9 @@ spec:
         {{- else }}
         command: ["/usr/bin/dumb-init", "--", "/bin/bash", "/configmaps/entrypoint"]
         {{- end }}
+        {{- if .Values.deploymentLifecycle }}
+        lifecycle: {{ toYaml .Values.deploymentLifecycle | nindent 10 }}
+        {{- end }}
         env:
         {{- include "gitlab-runner.runner-env-vars" . | indent 8 }}
         livenessProbe:
