@@ -168,9 +168,6 @@ data:
     #!/bin/bash
     set -eou pipefail
 
-    # help `gitlab-runner verify` select all configured runners
-    unset CI_SERVER_URL
-
     # default timeout is 3 seconds, can be overriden
     VERIFY_TIMEOUT=${1:-${VERIFY_TIMEOUT:-3}}
 
@@ -179,7 +176,8 @@ data:
     fi
 
     status=0
-    verify_output=$(timeout "${VERIFY_TIMEOUT}" gitlab-runner verify 2>&1) || status=$?
+    # empty --url= helps `gitlab-runner verify` select all configured runners (otherwise filters for $CI_SERVER_URL)
+    verify_output=$(timeout "${VERIFY_TIMEOUT}" gitlab-runner verify --url= 2>&1) || status=$?
 
     # timeout exit code is 143 with busybox, and 124 with coreutils
     if (( status == 143 )) || (( status == 124 )) ; then
