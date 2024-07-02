@@ -37,7 +37,7 @@ imagePullPolicy: IfNotPresent
 #   - name: "image-pull-secret"
 
 ## Timeout, in seconds, for liveness and readiness probes of a runner pod.
-# probeTimeoutSeconds: 3
+# probeTimeoutSeconds: 4
 
 ## How many runner pods to launch.
 ##
