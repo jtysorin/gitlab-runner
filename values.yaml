@@ -39,6 +39,20 @@ imagePullPolicy: IfNotPresent
 ## Timeout, in seconds, for liveness and readiness probes of a runner pod.
 # probeTimeoutSeconds: 4
 
+## Configure the livenessProbe
+livenessProbe: {}
+#   initialDelaySeconds: 60
+#   periodSeconds: 10
+#   successThreshold: 1
+#   failureThreshold: 3
+
+## Configure the readinessProbe
+readinessProbe: {}
+#   initialDelaySeconds: 60
+#   periodSeconds: 10
+#   successThreshold: 1
+#   failureThreshold: 3
+
 ## How many runner pods to launch.
 ##
 # replicas: 1
