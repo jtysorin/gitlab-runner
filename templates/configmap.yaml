@@ -27,6 +27,10 @@ data:
     sh /configmaps/set-session-server-address &
     child=$!
     wait "$child"
+
+    sh /configmaps/set-session-server-port &
+    child=$!
+    wait "$child"
     {{- end }}
 
     # Set up environment variables for cache
@@ -98,7 +102,7 @@ data:
     [session_server]
       session_timeout = {{ include "gitlab-runner.server-session-timeout" . }}
       listen_address = "0.0.0.0:{{ include "gitlab-runner.server-session-internal-port" . }}"
-      advertise_address = "SESSION_SERVER_IP:{{ include "gitlab-runner.server-session-external-port" . }}"
+      advertise_address = "SESSION_SERVER_ADDRESS:SESSION_SERVER_PORT"
     {{- end }}
 
   {{ if .Values.runners.config }}
@@ -193,7 +197,51 @@ data:
   set-session-server-address: |
     #!/bin/bash
 
-    {{- if (not .Values.sessionServer.publicIP) }}
+    if [[ -n "${SESSION_SERVER_ADDRESS}" ]]; then
+      sed -i -e "s/SESSION_SERVER_ADDRESS/$SESSION_SERVER_ADDRESS/g" ${CONFIG_PATH_FOR_INIT}/config.toml
+    else
+      APISERVER=https://kubernetes.default.svc \
+        && SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount \
+        && NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace) \
+        && TOKEN=$(cat ${SERVICEACCOUNT}/token) \
+        && CACERT=${SERVICEACCOUNT}/ca.crt \
+        && header="Authorization: Bearer ${TOKEN}"
+
+      SERVICEURL=${APISERVER}/api/v1/namespaces/${NAMESPACE}/services/{{ include "gitlab-runner.server-session-service-name" . }}
+
+      has_address=false
+      while [ "${has_address}" = false ]; do
+        SERVICEIP=$(curl —-silent \
+          --cacert ${CACERT} \
+          --header "${header}" \
+          -X GET ${SERVICEURL} 2>/dev/null \
+          | grep '"ip":' | cut -d ":" -f2 | xargs)
+
+        # for aws, the hostname is available but not the external IP
+        SERVICEHOSTNAME=$(curl —-silent \
+          --cacert ${CACERT} \
+          --header "${header}" \
+          -X GET ${SERVICEURL} 2>/dev/null \
+          | grep '"hostname":' | cut -d ":" -f2 | xargs)
+
+        ADDRESS="${SERVICEHOSTNAME:-$SERVICEIP}"
+
+        if [ -z "${ADDRESS}" ]
+        then
+          echo "Service LoadBalancer External Address not yet available"
+          has_address=false
+          sleep 5
+        else
+          has_address=true
+          sed -i -e "s/SESSION_SERVER_ADDRESS/$ADDRESS/g" ${CONFIG_PATH_FOR_INIT}/config.toml
+        fi
+      done
+    fi
+
+  set-session-server-port: |
+    #!/bin/bash
+
+    {{- if and (eq (include "gitlab-runner.server-session-service-type" .) "NodePort") (not .Values.sessionServer.nodePort)}}
     APISERVER=https://kubernetes.default.svc \
       && SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount \
       && NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace) \
@@ -201,38 +249,32 @@ data:
       && CACERT=${SERVICEACCOUNT}/ca.crt \
       && header="Authorization: Bearer ${TOKEN}"
 
-    SERVICEURL=${APISERVER}/api/v1/namespaces/${NAMESPACE}/services/{{ include "gitlab-runner.fullname" . }}-session-server
+    SERVICEURL=${APISERVER}/api/v1/namespaces/${NAMESPACE}/services/{{ include "gitlab-runner.server-session-service-name" . }}
 
-    has_address=false
-    while [ "${has_address}" = false ]; do
-      SERVICEIP=$(curl —-silent \
-        --cacert ${CACERT} \
-        --header "${header}" \
-        -X GET ${SERVICEURL} 2>/dev/null \
-        | grep '"ip":' | cut -d ":" -f2 | xargs)
-
-      # for aws, the hostname is available but not the external IP
-      SERVICEHOSTNAME=$(curl —-silent \
-        --cacert ${CACERT} \
-        --header "${header}" \
-        -X GET ${SERVICEURL} 2>/dev/null \
-        | grep '"hostname":' | cut -d ":" -f2 | xargs)
-
-      ADDRESS="${SERVICEHOSTNAME:-$SERVICEIP}"
-
-      if [ -z "${ADDRESS}" ]
-      then
-        echo "Service LoadBalancer External Address not yet available"
-        has_address=false
+    has_port=false
+    while [ "${has_port}" = false ]; do
+      SERVICEPORT=$(curl —-silent \
+          --cacert ${CACERT} \
+          --header "${header}" \
+          -X GET ${SERVICEURL} 2>/dev/null \
+          | grep '"nodePort":' | cut -d ":" -f2 | xargs)
+      if [ -z "${SERVICEPORT}" ]; then
+        echo "Service nodePort not yet available"
         sleep 5
       else
-        has_address=true
-        sed -i -e "s/SESSION_SERVER_IP/${ADDRESS}/g" ${CONFIG_PATH_FOR_INIT}/config.toml
+        has_port=true
+        sed -i -e "s/SESSION_SERVER_PORT/${SERVICEPORT}/g" ${CONFIG_PATH_FOR_INIT}/config.toml
       fi
     done
+
+    {{- else if .Values.sessionServer.nodePort}}
+    sed -i -e "s/SESSION_SERVER_PORT/{{.Values.sessionServer.nodePort}}/g" ${CONFIG_PATH_FOR_INIT}/config.toml
+
     {{- else }}
-    sed -i -e "s/SESSION_SERVER_IP/{{ .Values.sessionServer.publicIP }}/g" ${CONFIG_PATH_FOR_INIT}/config.toml
-    {{- end}}
+    sed -i -e "s/SESSION_SERVER_PORT/{{include "gitlab-runner.server-session-external-port" .}}/g" ${CONFIG_PATH_FOR_INIT}/config.toml
+
+    {{- end }}
+
   {{ end }}
 
   pre-entrypoint-script: |
