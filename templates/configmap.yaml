@@ -110,15 +110,14 @@ data:
   {{ end }}
 
   register-the-runner: |
-    #!/bin/bash
+    #!/bin/sh
     signal_handler() {
       if [ ! -d "/proc/$register_pid" ]; then
         wait $register_pid
       fi
       exit
     }
-    trap 'signal_handler' SIGQUIT
-    trap 'signal_handler' SIGINT
+    trap 'signal_handler' QUIT INT
 
     MAX_REGISTER_ATTEMPTS=30
 
@@ -165,8 +164,6 @@ data:
 
       sleep 5
     done
-
-    exit 0
 
   check-live: |
     #!/bin/bash
