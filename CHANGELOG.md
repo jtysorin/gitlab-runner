@@ -1,8 +1,12 @@
-## v0.64.2 (2024-07-06)
+## v0.64.2 (2024-07-07)
 
 ### New features
 
 - Update GitLab Runner version to v16.11.2
+
+### Maintenance
+
+- Remove registration token integration test !477
 
 ## v0.64.1 (2024-05-03)
 
