@@ -139,3 +139,18 @@ tests:
       - equal:
           path: spec.template.spec.serviceAccountName
           value: existing-custom-service-account
+
+  - it: uses probe-level termination grace period if defined
+    set:
+      livenessProbe.terminationGracePeriodSeconds: 30
+    template: deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.terminationGracePeriodSeconds
+          value: 30
+  
+  - it: does not render probe-level termination grace period if not defined
+    template: deployment.yaml
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].livenessProbe.terminationGracePeriodSeconds
