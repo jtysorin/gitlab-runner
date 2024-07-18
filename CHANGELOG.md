@@ -1,3 +1,20 @@
+## v0.67.0 (2024-07-18)
+
+### New features
+
+- Update GitLab Runner version to v17.2.0
+- Make livenessProbe and readinessProbe configurable !483
+- Add support for different service types for session-server !476 (Ummet Civi @ummetcivi)
+- Ignore timeout on verify command for the livenessProbe !457 (Thomas de Grenier de Latour @thomasgl-orange)
+
+### Bug fixes
+
+- Fix the register-the-runner script !479 (Jeremy Huntwork @jhuntwork)
+
+### Maintenance
+
+- Remove registration token integration test !477
+
 ## v0.65.1 (2024-07-06)
 
 ### New features
