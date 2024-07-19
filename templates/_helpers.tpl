@@ -117,7 +117,7 @@ lifecycle:
 {{- end -}}
 
 {{/*
-Define if the registration token provided (if any)
+Define if the runner token provided (if any)
 is an authentication token or not
 */}}
 {{- define "gitlab-runner.isAuthToken" -}}
