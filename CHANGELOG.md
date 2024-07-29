@@ -1,3 +1,9 @@
+## v0.64.3 (2024-07-26)
+
+### New features
+
+- Update GitLab Runner version to v16.11.3
+
 ## v0.67.0 (2024-07-18)
 
 ### New features
@@ -10,6 +16,16 @@
 ### Bug fixes
 
 - Fix the register-the-runner script !479 (Jeremy Huntwork @jhuntwork)
+
+### Maintenance
+
+- Remove registration token integration test !477
+
+## v0.64.2 (2024-07-07)
+
+### New features
+
+- Update GitLab Runner version to v16.11.2
 
 ### Maintenance
 
