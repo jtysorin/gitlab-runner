@@ -1,3 +1,9 @@
+## v0.65.2 (2024-07-26)
+
+### New features
+
+- Update GitLab Runner version to v17.0.2
+
 ## v0.64.3 (2024-07-26)
 
 ### New features
@@ -41,11 +47,15 @@
 
 ### New features
 
-- Update GitLab Runner version to v16.11.2
+- Update GitLab Runner version to v17.0.0
 
 ### Maintenance
 
-- Remove registration token integration test !477
+- Default to https in values.yaml !470
+
+### Other changes
+
+- chore: set the checkInterval value the same as in the main documents. !472 (Michel Santello @michel.santello)
 
 ## v0.64.1 (2024-05-03)
 
