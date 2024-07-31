@@ -15,6 +15,25 @@ data:
 
     export CONFIG_PATH_FOR_INIT="{{ ternary "/etc/gitlab-runner/" "/home/gitlab-runner/.gitlab-runner/" (and (hasKey .Values.podSecurityContext "runAsUser") (eq 0 (.Values.podSecurityContext.runAsUser | int64))) }}"
     mkdir -p ${CONFIG_PATH_FOR_INIT}
+
+    # To retrieve the release namespace uid, the service account used must have the `namespaces:get` permission.
+    # As part of this change, we first test whether we can successfully retrieve this namespace through the k8s API.
+    # If the `curl` command fails, the system ID is not generated.
+    # Otherwise, we retrieve the namespace UID and use it to create the system ID file.
+    APISERVER=https://kubernetes.default.svc \
+      && CACERT=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt \
+      && header="Authorization: Bearer $(cat /var/run/secrets/kubernetes.io/serviceaccount/token)"
+
+    NAMESPACEURL=${APISERVER}/api/v1/namespaces/{{ .Release.Namespace }}
+    response=$(curl —-silent --cacert ${CACERT} --header "${header}" --write-out \\n%{http_code} ${NAMESPACEURL})
+
+    if [[ $(tail -n1 <<< "$response") -lt 400 ]]; then
+      # Generate the .runner_system_id file
+      default_namespace_id=$(echo $response | grep -o '[0-9a-f]\{8\}-[0-9a-f]\{4\}-[0-9a-f]\{4\}-[0-9a-f]\{4\}-[0-9a-f]\{12\}')
+      system_id=$(echo -n "{{ .Release.Name }}-{{ .Release.Namespace }}-${default_namespace_id}" | sha256sum | awk '{print $1}')
+      echo "r_${system_id:0:12}" > ${CONFIG_PATH_FOR_INIT}/.runner_system_id
+    fi
+
     cp /configmaps/config.toml ${CONFIG_PATH_FOR_INIT}
 
     {{- if eq (include "gitlab-runner.isSessionServerAllowed" . ) "true" }}
@@ -191,6 +210,7 @@ data:
     grep -qE "is (alive|valid)" <<<"${verify_output}"
 
   {{- if eq (include "gitlab-runner.isSessionServerAllowed" . ) "true" }}
+
   set-session-server-address: |
     #!/bin/bash
 
