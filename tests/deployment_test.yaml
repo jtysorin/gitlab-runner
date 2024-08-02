@@ -154,3 +154,12 @@ tests:
     asserts:
       - notExists:
           path: spec.template.spec.containers[0].livenessProbe.terminationGracePeriodSeconds
+
+  - it: uses custom runtimeClassName
+    set:
+      runtimeClassName: existing-runtime-class
+    template: deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.runtimeClassName
+          value: existing-runtime-class
