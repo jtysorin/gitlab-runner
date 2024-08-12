@@ -91,7 +91,7 @@ readinessProbe: {}
 ##   the unregisterRunners property deletes the runner manager, not the runner.
 ##   The runner manager is identified by the runner and the machine that contains the config.toml.
 ## - If the runner was registered with a registration token (deprecated), the runner is deleted.
-# unregisterRunners: true
+unregisterRunners: true
 
 ## When stopping the runner, give it time to wait for its jobs to terminate.
 ##
