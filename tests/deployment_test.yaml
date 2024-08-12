@@ -110,8 +110,9 @@ tests:
                         path: runner-registration-token
                       - key: runner-token
                         path: runner-token
-  - it: render lifecycle options preStop command in the deployment
+  - it: render lifecycle options preStop command in the deployment with unregisterRunners disabled
     set:
+      unregisterRunners: false
       deploymentLifecycle:
         preStop:
           exec:
@@ -148,7 +149,7 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].livenessProbe.terminationGracePeriodSeconds
           value: 30
-  
+
   - it: does not render probe-level termination grace period if not defined
     template: deployment.yaml
     asserts:
