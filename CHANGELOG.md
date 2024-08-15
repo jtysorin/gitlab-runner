@@ -1,3 +1,20 @@
+## v0.68.0 (2024-08-09)
+
+### New features
+
+- Update GitLab Runner version to v17.3.0
+- Add support for probe-level termination grace period !484 (panos @panos--)
+- Generate system id when installing GitLab Runner through the Helm Chart !417
+
+### Bug fixes
+
+- Sanitize server session IP Address !481
+
+### Maintenance
+
+- Merge back 0.64, 0.65, 0.66 and 0.67 patches in main branch !486
+- Remove env vars if secret is provided !482 (Juan José Ruiz Romero @jjotah)
+
 ## v0.67.1 (2024-07-26)
 
 ### New features
