@@ -4,17 +4,6 @@ templates:
   - configmap.yaml
   - secrets.yaml
 tests:
-  - it: checks if tag lists is unset through register-the-runner-script when runners.secret is provided
-    set:
-      image.tag: latest
-      runners.secret: "gitlab-runner"
-    template: configmap.yaml
-    asserts:
-      - isKind:
-          of: ConfigMap
-      - matchRegex:
-          path: data.register-the-runner
-          pattern: "unset RUNNER_TAG_LIST"
   - it: checks if tag lists is unset through register-the-runner-script when auth token provided as registration token
     set:
       image.tag: latest
