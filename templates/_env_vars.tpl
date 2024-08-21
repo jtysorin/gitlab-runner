@@ -3,7 +3,7 @@
   value: {{ include "gitlab-runner.gitlabUrl" . }}
 - name: RUNNER_EXECUTOR
   value: {{ default "kubernetes" .Values.runners.executor | quote }}
-{{- if or (eq (include "gitlab-runner.isAuthToken" .) "false") (not (hasKey .Values.runners "secret")) }}
+{{- if eq (include "gitlab-runner.isAuthToken" .) "false" }}
 - name: REGISTER_LOCKED
   {{ if or (not (hasKey .Values.runners "locked")) .Values.runners.locked -}}
   value: "true"
