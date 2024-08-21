@@ -9,7 +9,7 @@
 - Add env vars if secret is provided [!489](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/489)
 - Revert the system_id generation [!488](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/488)
 
-## v0.68.0 (2024-08-21)
+## v0.68.0 (2024-08-09)
 
 ### New features
 
@@ -20,8 +20,6 @@
 ### Bug fixes
 
 - Sanitize server session IP Address [!481](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/481)
-- Add env vars if secret is provided [!489](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/489)
-- Revert the system_id generation [!488](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/488)
 
 ### Maintenance
 
