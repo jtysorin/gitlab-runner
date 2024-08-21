@@ -1,19 +1,21 @@
-## v0.68.0 (2024-08-09)
+## v0.68.0 (2024-08-21)
 
 ### New features
 
 - Update GitLab Runner version to v17.3.0
-- Add support for probe-level termination grace period !484 (panos @panos--)
-- Generate system id when installing GitLab Runner through the Helm Chart !417
+- Add support for probe-level termination grace period [!484](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/484) (panos @panos--)
+- Generate system id when installing GitLab Runner through the Helm Chart [!417](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/417)
 
 ### Bug fixes
 
-- Sanitize server session IP Address !481
+- Sanitize server session IP Address [!481](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/481)
+- Add env vars if secret is provided [!489](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/489)
+- Revert the system_id generation [!488](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/488)
 
 ### Maintenance
 
-- Merge back 0.64, 0.65, 0.66 and 0.67 patches in main branch !486
-- Remove env vars if secret is provided !482 (Juan José Ruiz Romero @jjotah)
+- Merge back 0.64, 0.65, 0.66 and 0.67 patches in main branch [!486](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/486)
+- Remove env vars if secret is provided [!482](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/482) (Juan José Ruiz Romero @jjotah)
 
 ## v0.67.1 (2024-07-26)
 
