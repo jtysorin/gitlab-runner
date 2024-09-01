@@ -34,7 +34,7 @@
   valueFrom: 
     {{- toYaml $value | nindent 4 }}
 {{- end }}
-{{- if (include "gitlab-runner.isSessionServerAllowed" .)}}
+{{- if (eq (include "gitlab-runner.isSessionServerAllowed" .) "true")}}
 - name: SESSION_SERVER_ADDRESS
   {{- if .Values.sessionServer.publicIP }}
   value: {{ .Values.sessionServer.publicIP }}
