@@ -183,3 +183,62 @@ tests:
       - equal:
           path: spec.template.spec.runtimeClassName
           value: existing-runtime-class
+
+  - it: does not include the SESSION_SERVER_ADDRESS env var when sessionServer.enabled is false
+    set:
+      sessionServer.enabled: false
+    template: deployment.yaml
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SESSION_SERVER_ADDRESS
+          any: true
+
+  - it: does not include the SESSION_SERVER_ADDRESS env var by default
+    template: deployment.yaml
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SESSION_SERVER_ADDRESS
+          any: true
+
+  - it: does not include the SESSION_SERVER_ADDRESS env var when sessionServer is null
+    set:
+      sessionServer: null
+    template: deployment.yaml
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SESSION_SERVER_ADDRESS
+          any: true
+
+  - it: includes the SESSION_SERVER_ADDRESS env var when sessionServer.enabled is true and replicas is 1
+    set:
+      sessionServer:
+        enabled: true
+        publicIP: 0.0.0.0
+      replicas: 1
+    template: deployment.yaml
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SESSION_SERVER_ADDRESS
+            value: 0.0.0.0
+          count: 1
+          any: true
+
+  - it: does not include the SESSION_SERVER_ADDRESS env var when sessionServer.enabled is true and replicas is greater than 1
+    set:
+      replicas: 2
+      sessionServer.enabled: true
+    template: deployment.yaml
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SESSION_SERVER_ADDRESS
+          any: true
