@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: {{ .Values.workloadManager | default "Deployment" }}
 metadata:
   name: {{ include "gitlab-runner.fullname" . }}
   namespace: {{ .Release.Namespace | quote }}
