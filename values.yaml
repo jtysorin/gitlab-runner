@@ -674,9 +674,12 @@ podAnnotations: {}
 
 ## Labels to be added to manager pod
 ##
+## Supports templating
 podLabels: {}
   # Example:
   # owner.team: <my_cool_team>
+  # owner.team: "{{ .Values.team }}"
+  # tags.{{ .Values.tag }}/env: "{{ .Values.environment }}"
 
 ## HPA support for custom metrics:
 ## This section enables runners to autoscale based on defined custom metrics.
