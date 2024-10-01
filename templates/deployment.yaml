@@ -123,6 +123,9 @@ spec:
         {{- end }}
         resources:
 {{ toYaml .Values.resources | indent 10 }}
+{{- with .Values.extraContainers }}
+{{- tpl . $ | nindent 6 }}
+{{- end }}
       volumes:
       - name: runner-secrets
         emptyDir:
