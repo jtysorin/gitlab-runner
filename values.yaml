@@ -809,4 +809,4 @@ extraObjects: []
 #      postStart:
 #        exec:
 #          command: [ "sh", "-c", "until docker info; do sleep 1; done;" ]
-extraContainers: |
+extraContainers: []
