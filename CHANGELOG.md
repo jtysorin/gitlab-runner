@@ -1,3 +1,9 @@
+## v0.64.4 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v16.11.4
+
 ## v0.64.3 (2024-07-26)
 
 ### New features
