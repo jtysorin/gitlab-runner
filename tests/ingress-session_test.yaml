@@ -38,3 +38,23 @@ tests:
           path: metadata.annotations
           value:
             cert-manager.io/cluster-issuer: production
+  - it: should set the tls configuration correctlly
+    set:
+      sessionServer.enabled: true
+      sessionServer.ingress.enabled: true
+      sessionServer.publicIP: example.com
+    asserts:
+      - isKind:
+          of: Ingress
+      - lengthEqual:
+          path: spec.tls
+          count: 1
+      - lengthEqual:
+          path: spec.tls[0].hosts
+          count: 1
+      - equal:
+          path: spec.tls[0].hosts[0]
+          value: example.com
+      - equal:
+          path: spec.tls[0].secretName
+          value: gitlab-runner-session-server

@@ -20,4 +20,15 @@ spec:
                 name: {{ include "gitlab-runner.server-session-service-name" . }}
                 port:
                   number: {{ include "gitlab-runner.server-session-external-port" .}}
+  {{- $valuesYAMLContext := . }}
+  {{- with .Values.sessionServer.ingress.tls }}
+  tls:
+    {{- range . }}
+    - hosts:
+        - {{ $valuesYAMLContext.Values.sessionServer.publicIP }}
+      {{- with .secretName }}
+      secretName: {{ . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
 {{- end }}
