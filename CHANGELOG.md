@@ -1,3 +1,81 @@
+## v0.70.2 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.5.2
+
+## v0.69.2 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.4.2
+
+## v0.69.1 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.4.1
+
+## v0.68.3 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.3.3
+
+## v0.68.2 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.3.2
+
+## v0.67.3 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.2.3
+
+## v0.67.2 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.2.2
+
+## v0.66.2 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.1.2
+
+## v0.65.3 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v17.0.3
+
+## v0.64.4 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v16.11.4
+
+## v0.63.1 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v16.10.1
+
+## v0.62.2 (2024-10-23)
+
+### New features
+
+- Update GitLab Runner version to v16.9.2
+
+## v0.70.1 (2024-10-18)
+
+### New features
+
+- Update GitLab Runner version to v17.5.1
+
 ## v0.70.0 (2024-10-17)
 
 ### New features
