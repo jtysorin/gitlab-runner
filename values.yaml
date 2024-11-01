@@ -179,6 +179,7 @@ sessionServer:
     enabled: false
     className: ""
     annotations: {}
+    tls: []
 
 ## For RBAC support:
 rbac:
