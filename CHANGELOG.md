@@ -1,3 +1,20 @@
+## v0.71.0 (2024-11-15)
+
+### New features
+
+- Update GitLab Runner version to v17.6.0
+
+### Bug fixes
+
+- fix: Change interpreter of session-server scripts to bash [!495](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/495) (Lukas Rath @rusLukasRath)
+- Fix session server ingress annotations [!498](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/498) (Miguel Sacristán @tete17)
+
+### Maintenance
+
+- Update CHANGELOG after multiple patches [!500](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/500)
+- Remove gitlab chart deps.io update trigger [!497](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/497)
+- Update CONTRIBUTING.md and LICENSE [!501](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/501)
+
 ## v0.70.3 (2024-11-01)
 
 ### New features
