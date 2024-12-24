@@ -316,6 +316,11 @@ metrics:
   serviceMonitor:
     enabled: false
 
+    ## Namespace where ServiceMonitor should be installed. Defaults to the
+    ## same namespace where the release will be installed.
+    ##
+    namespace: ""
+
     ## Provide additional labels to the service monitor resource
     ##
     ## labels: {}
