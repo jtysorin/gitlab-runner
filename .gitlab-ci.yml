@@ -60,11 +60,11 @@ variables:
   KIND_VERSION:                 "v0.20.0"
   KUBECTL_VERSION:              "v1.27.4"
 
-workflow:
-  rules:
-    - <<: *if-not-canonical-namespace
-      variables:
-        DEFAULT_RUNNER_TAG: "gitlab-org"
+# workflow:
+#   rules:
+#     - <<: *if-not-canonical-namespace
+#       variables:
+#         DEFAULT_RUNNER_TAG: "gitlab-org"
 
 default:
   image: registry.gitlab.com/gitlab-org/gitlab-build-images:gitlab-charts-build-base-helm-3.7
