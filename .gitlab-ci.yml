@@ -73,6 +73,7 @@ workflow:
       when: always
       variables:
         DEFAULT_RUNNER_TAG: "runner-kubernetes"
+    - when: always
 
 default:
   image: registry.gitlab.com/gitlab-org/gitlab-build-images:gitlab-charts-build-base-helm-3.7
