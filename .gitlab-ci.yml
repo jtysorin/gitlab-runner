@@ -68,7 +68,7 @@ workflow:
     - <<: *if-not-canonical-namespace
       when: always
       variables:
-        DEFAULT_RUNNER_TAG: "gitlab-org"
+        DEFAULT_RUNNER_TAG: "runner-kubernetes"
     - <<: *if-canonical-namespace
       when: always
       variables:
