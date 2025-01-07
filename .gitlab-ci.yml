@@ -17,6 +17,9 @@
 .if-security-release-tag: &if-security-release-tag
   if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$/ && $CI_PROJECT_URL == "https://gitlab.com/gitlab-org/security/charts/gitlab-runner"'
 
+.if-not-canonical-namespace: &if-not-canonical-namespace
+  if: '$CI_PROJECT_NAMESPACE !~ /^gitlab-org($|\/)/'
+
 #########
 # Rules #
 #########
@@ -49,17 +52,24 @@
 # Pipeline #
 ############
 
-default:
-  image: registry.gitlab.com/gitlab-org/gitlab-build-images:gitlab-charts-build-base-helm-3.7
-  tags:
-  - gitlab-org
-
 variables:
-  GIT_CLONE_PATH: $CI_BUILDS_DIR/gitlab-runner
+  DEFAULT_RUNNER_TAG:           "runner-kubernetes"
+  GIT_CLONE_PATH:               "$CI_BUILDS_DIR/gitlab-runner"
   ALPINE_IMAGE_TAG:             "3.18"
   HELM_UNITTEST_PLUGIN_VERSION: "0.3.4"
   KIND_VERSION:                 "v0.20.0"
   KUBECTL_VERSION:              "v1.27.4"
+
+workflow:
+  rules:
+    - <<: *if-not-canonical-namespace
+      variables:
+        DEFAULT_RUNNER_TAG: "gitlab-org"
+
+default:
+  image: registry.gitlab.com/gitlab-org/gitlab-build-images:gitlab-charts-build-base-helm-3.7
+  tags:
+  - $DEFAULT_RUNNER_TAG
 
 stages:
 - test
