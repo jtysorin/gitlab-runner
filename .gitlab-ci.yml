@@ -19,7 +19,7 @@
 
 .if-not-canonical-namespace: &if-not-canonical-namespace
   if: '$CI_PROJECT_NAMESPACE !~ /^gitlab-org($|\/)/'
-
+ 
 #########
 # Rules #
 #########
