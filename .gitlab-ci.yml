@@ -84,18 +84,12 @@ stages:
 - release
 - post-release
 
-.lint:
+lint:
   extends:
   - .rules:default
   stage: test
   script:
   - helm lint .
-
-lint:
-  extends:
-  - .lint
-  rules:
-    - 
 
 unit_tests:
   extends:
