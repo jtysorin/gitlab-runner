@@ -1,3 +1,10 @@
+## v0.73.0 (2025-01-10)
+
+### New features
+
+- Update GitLab Runner version to v17.8.0
+- Add deploymentLabels interpolation [!502](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/502) (Sarafa Lawal @afaras72)
+
 ## v0.71.0 (2024-11-15)
 
 ### New features
