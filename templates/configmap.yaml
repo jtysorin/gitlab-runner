@@ -175,6 +175,9 @@ data:
     fi
 
     status=0
+    # unset the $CI_SERVER_TOKEN environment variable if this is used to register the runner
+    # as the command 'gitlab-runner verify --url=' will fail if this environment variable is set
+    unset CI_SERVER_TOKEN
     # empty --url= helps `gitlab-runner verify` select all configured runners (otherwise filters for $CI_SERVER_URL)
     verify_output=$(timeout "${VERIFY_TIMEOUT}" gitlab-runner verify --url= 2>&1) || status=$?
 
