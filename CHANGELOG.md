@@ -1,8 +1,20 @@
+## v0.76.3 (2025-06-11)
+
+### New features
+
+- Update GitLab Runner version to v17.11.3
+
 ## v0.75.2 (2025-06-11)
 
 ### New features
 
 - Update GitLab Runner version to v17.10.2
+
+## v0.76.2 (2025-05-23)
+
+### New features
+
+- Update GitLab Runner version to v17.11.2
 
 ## v0.77.0 (2025-05-09)
 
