@@ -698,6 +698,20 @@ podLabels: {}
 #       metricName: gitlab_runner_jobs
 #       targetAverageValue: 400m
 
+## KEDA scaled object support:
+## This section enables runners to autoscale using a Kubernetes Event-driven Autoscaling scaler
+## In order to use this functionality, you need to have KEDA deployed in your Kubernetes cluster
+## https://keda.sh/docs
+##
+# keda: {}
+#   minReplicaCount: 1
+#   maxReplicaCount: 10
+#   triggers:
+#   - type: kubernetes-workload
+#     metadata:
+#       podSelector: 'app=gitlab-runner'
+#       value: '0.5'
+
 ## Configure priorityClassName for manager pod. See k8s docs for more info on how pod priority works:
 ##  https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/
 priorityClassName: ""

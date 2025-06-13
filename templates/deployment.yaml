@@ -16,7 +16,7 @@ metadata:
     {{- toYaml .Values.deploymentAnnotations | nindent 4 }}
   {{- end }}
 spec:
-  {{- if and (not .Values.hpa) (not (quote .Values.replicas | empty)) }}
+  {{- if and (not .Values.hpa) (not .Values.keda) (not (quote .Values.replicas | empty)) }}
   replicas: {{ .Values.replicas }}
   {{- end}}
   revisionHistoryLimit: {{ default 10 .Values.revisionHistoryLimit }}
