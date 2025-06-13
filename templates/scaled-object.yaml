@@ -31,7 +31,7 @@ spec:
   fallback:
     {{- toYaml .Values.keda.fallback | nindent 4 }}
   {{- end }}
-  {{- if or .Values.keda.advanced.restoreToOriginalReplicaCount .Values.keda.advanced.horizontalPodAutoscalerConfig }}
+  {{- if .Values.keda.advanced }}
   advanced:
     {{- if .Values.keda.advanced.restoreToOriginalReplicaCount }}
     restoreToOriginalReplicaCount: {{ .Values.keda.advanced.restoreToOriginalReplicaCount }}
