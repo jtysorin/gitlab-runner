@@ -26,7 +26,7 @@ spec:
   idleReplicaCount: {{ .Values.keda.idleReplicaCount }}
   {{- end }}
   minReplicaCount: {{ default 1 .Values.keda.minReplicaCount }}
-  maxReplicaCount: {{ default 1 .Values.keda.maxReplicaCount }}
+  maxReplicaCount: {{ .Values.keda.maxReplicaCount }}
   {{- if .Values.keda.fallback }}
   fallback:
     {{- toYaml .Values.keda.fallback | nindent 4 }}
