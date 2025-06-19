@@ -1,3 +1,13 @@
+## v0.78.0 (2025-06-19)
+
+### New features
+
+- Update GitLab Runner version to v18.1.0
+
+### Maintenance
+
+- Update CHANGELOG to take in account 0.76.x to 0.77.x releases [!517](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/517)
+
 ## v0.77.3 (2025-06-11)
 
 ### New features
