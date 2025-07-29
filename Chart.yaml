@@ -1,7 +1,7 @@
 apiVersion: v1
 name: gitlab-runner
-version: 0.77.4
-appVersion: 18.0.4
+version: 0.77.5
+appVersion: 18.0.5
 description: GitLab Runner
 keywords:
 - git
