@@ -1,7 +1,7 @@
 apiVersion: v1
 name: gitlab-runner
-version: 0.80.0-beta
-appVersion: bleeding
+version: 0.76.4
+appVersion: 17.11.4
 description: GitLab Runner
 keywords:
 - git

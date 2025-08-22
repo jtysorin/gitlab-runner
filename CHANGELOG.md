@@ -1,34 +1,8 @@
-## v0.79.0 (2025-07-12)
+## v0.76.4 (2025-08-22)
 
 ### New features
 
-- Update GitLab Runner version to v18.2.0
-
-### Bug fixes
-
-- Restore namespace separation capability for GitLab Runner [!519](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/519)
-
-## v0.78.1 (2025-06-26)
-
-### New features
-
-- Update GitLab Runner version to v18.1.1
-
-## v0.78.0 (2025-06-19)
-
-### New features
-
-- Update GitLab Runner version to v18.1.0
-
-### Maintenance
-
-- Update CHANGELOG to take in account 0.76.x to 0.77.x releases [!517](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/517)
-
-## v0.77.3 (2025-06-11)
-
-### New features
-
-- Update GitLab Runner version to v18.0.3
+- Update GitLab Runner version to v17.11.4
 
 ## v0.76.3 (2025-06-11)
 
@@ -36,40 +10,11 @@
 
 - Update GitLab Runner version to v17.11.3
 
-## v0.75.2 (2025-06-11)
-
-### New features
-
-- Update GitLab Runner version to v17.10.2
-
 ## v0.76.2 (2025-05-23)
 
 ### New features
 
 - Update GitLab Runner version to v17.11.2
-
-## v0.77.2 (2025-05-22)
-
-### New features
-
-- Update GitLab Runner version to v18.0.2
-
-## v0.77.1 (2025-05-16)
-
-### New features
-
-- Update GitLab Runner version to v18.0.1
-
-## v0.77.0 (2025-05-09)
-
-### New features
-
-- Update GitLab Runner version to v18.0.0
-- implement configurable ServiceMonitor namespace [!503](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/503) (Aleksandar Pesic @peske)
-
-### Maintenance
-
-- Remove registration token and deprecated property from values.yaml [!515](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/515)
 
 ## v0.76.1 (2025-05-05)
 
@@ -82,12 +27,6 @@
 ### New features
 
 - Update GitLab Runner version to v17.11.0
-
-## v0.75.1 (2025-03-27)
-
-### New features
-
-- Update GitLab Runner version to v17.10.1
 
 ## v0.75.0 (2025-03-14)
 
