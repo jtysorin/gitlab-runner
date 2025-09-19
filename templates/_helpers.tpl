@@ -46,7 +46,7 @@ Define the name of the s3 cache secret
 */}}
 {{- define "gitlab-runner.cache.secret" -}}
 {{- if hasKey .Values.runners.cache "secretName" -}}
-{{- .Values.runners.cache.secretName | quote -}}
+{{- tpl .Values.runners.cache.secretName $ | quote -}}
 {{- end -}}
 {{- end -}}
 
