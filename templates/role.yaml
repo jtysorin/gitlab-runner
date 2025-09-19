@@ -9,7 +9,7 @@ metadata:
     release: "{{ .Release.Name }}"
     heritage: "{{ .Release.Service }}"
   {{ if not .Values.rbac.clusterWideAccess -}}
-  namespace: {{ .Values.jobNamespace | default .Values.namespace | default .Release.Namespace | quote }}
+  namespace: {{ .Values.runners.jobNamespace | default .Values.namespace | default .Release.Namespace | quote }}
   {{- end }}
 rules:
 {{- if .Values.rbac.podSecurityPolicy.enabled }}
