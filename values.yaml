@@ -35,7 +35,7 @@ useTini: false
 ##
 ## ref: https://kubernetes.io/docs/concepts/containers/images/#pre-pulled-images
 ##
-imagePullPolicy: IfNotPresent
+imagePullPolicy: Always
 
 ## Specifying ImagePullSecrets on a Pod
 ## Kubernetes supports specifying container image registry keys on a Pod.
