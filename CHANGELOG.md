@@ -1,3 +1,13 @@
+## v0.81.0 (2025-09-18)
+
+### New features
+
+- Update GitLab Runner version to v18.4.0
+
+### Maintenance
+
+- Chore(values): update ExternalSecret to v1 [!523](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/merge_requests/523) (zadkiel @zadkiel)
+
 ## v0.79.2 (2025-08-21)
 
 ### New features
