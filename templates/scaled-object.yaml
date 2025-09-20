@@ -1,0 +1,46 @@
+{{- if .Values.keda}}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{ include "gitlab-runner.fullname" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  {{- if .Values.keda.annotations }}
+  annotations:
+    {{- toYaml .Values.keda.annotations | nindent 4 }}
+  {{- end }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "gitlab-runner.fullname" . }}
+  {{- if .Values.keda.pollingInterval }}
+  pollingInterval: {{ .Values.keda.pollingInterval }}
+  {{- end }}
+  {{- if .Values.keda.cooldownPeriod }}
+  cooldownPeriod: {{ .Values.keda.cooldownPeriod }}
+  {{- end }}
+  {{- if .Values.keda.initialCooldownPeriod }}
+  initialCooldownPeriod: {{ .Values.keda.initialCooldownPeriod }}
+  {{- end }}
+  {{- if .Values.keda.idleReplicaCount }}
+  idleReplicaCount: {{ .Values.keda.idleReplicaCount }}
+  {{- end }}
+  minReplicaCount: {{ default 1 .Values.keda.minReplicaCount }}
+  maxReplicaCount: {{ .Values.keda.maxReplicaCount }}
+  {{- if .Values.keda.fallback }}
+  fallback:
+    {{- toYaml .Values.keda.fallback | nindent 4 }}
+  {{- end }}
+  {{- if .Values.keda.advanced }}
+  advanced:
+    {{- if .Values.keda.advanced.restoreToOriginalReplicaCount }}
+    restoreToOriginalReplicaCount: {{ .Values.keda.advanced.restoreToOriginalReplicaCount }}
+    {{- end }}
+    {{- if .Values.keda.advanced.horizontalPodAutoscalerConfig }}
+    horizontalPodAutoscalerConfig:
+{{ toYaml .Values.keda.advanced.horizontalPodAutoscalerConfig | indent 6 }}
+    {{- end }}
+  {{- end }}
+  triggers:
+{{ toYaml .Values.keda.triggers | indent 2 }}
+{{- end}}

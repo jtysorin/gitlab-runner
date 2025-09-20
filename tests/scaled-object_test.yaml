@@ -1,0 +1,169 @@
+suite: test scaled-object
+templates:
+  - scaled-object.yaml
+  - deployment.yaml
+  - configmap.yaml
+tests:
+  - it: don't set replicas in deployment if scaled-object is used
+    set:
+      keda:
+        maxReplicaCount: 10
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: deployment.yaml
+    asserts:
+      - isKind:
+          of: Deployment
+      - notExists:
+          path: spec.replicas
+
+  - it: sets minReplicaCount and maxReplicatCount when explicitly both specified
+    set:
+      keda:
+        minReplicaCount: 2
+        maxReplicaCount: 5
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: scaled-object.yaml
+    asserts:
+      - isKind:
+          of: ScaledObject
+      - equal:
+          path: spec.minReplicaCount
+          value: 2
+      - equal:
+          path: spec.maxReplicaCount
+          value: 5
+
+  - it: sets maxReplicatCount when only explicitly specified and use default minReplicaCount
+    set:
+      keda:
+        maxReplicaCount: 10
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: scaled-object.yaml
+    asserts:
+      - isKind:
+          of: ScaledObject
+      - equal:
+          path: spec.minReplicaCount
+          value: 1
+      - equal:
+          path: spec.maxReplicaCount
+          value: 10
+
+  - it: renders a pollingInterval strategy
+    set:
+      keda:
+        pollingInterval: 60
+        maxReplicaCount: 2
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: scaled-object.yaml
+    asserts:
+      - isKind:
+          of: ScaledObject
+      - equal:
+          path: spec.pollingInterval
+          value: 60
+
+  - it: uses kubernetes-workload trigger
+    set:
+      keda:
+        maxReplicaCount: 2
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: scaled-object.yaml
+    asserts:
+      - isKind:
+          of: ScaledObject
+      - equal:
+          path: spec.triggers
+          value:
+          - type: kubernetes-workload
+            metadata:
+              podSelector: 'app=hello-gitlab-gitlab-runner'
+              value: '0.5'
+
+  - it: renders a fallback strategy
+    set:
+      keda:
+        maxReplicaCount: 2
+        fallback: 
+          behavior: "currentReplicas"
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: scaled-object.yaml
+    asserts:
+      - isKind:
+          of: ScaledObject
+      - equal:
+          path: spec.fallback
+          value:
+            behavior: "currentReplicas"
+
+  - it: renders an advanced configuration
+    set:
+      keda:
+        maxReplicaCount: 2
+        advanced: 
+          horizontalPodAutoscalerConfig:
+            name: hello-gitlab-gitlab-runner
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: scaled-object.yaml
+    asserts:
+      - isKind:
+          of: ScaledObject
+      - equal:
+          path: spec.advanced
+          value:
+            horizontalPodAutoscalerConfig:
+              name: hello-gitlab-gitlab-runner
+
+  - it: optional fields are absent if not explicitly specified
+    set:
+      keda:
+        maxReplicaCount: 2
+        triggers:
+        - type: kubernetes-workload
+          metadata:
+            podSelector: 'app=hello-gitlab-gitlab-runner'
+            value: '0.5'
+    template: scaled-object.yaml
+    asserts:
+      - isKind:
+          of: ScaledObject
+      - notExists:
+          path: spec.pollingInterval
+      - notExists:
+          path: spec.cooldownPeriod
+      - notExists:
+          path: spec.initialCooldownPeriod
+      - notExists:
+          path: spec.idleReplicaCount
+      - notExists:
+          path: spec.fallback
+      - notExists:
+          path: spec.advanced
