@@ -22,6 +22,11 @@ image:
   image: gitlab-org/gitlab-runner
   # tag: alpine-v{{.Chart.AppVersion}}
 
+# Specify the workload manager which will be used to deploy the Manager pod. Deployment and StatefulSet are supported.
+# This is important when scaling the managers. When using a StatefulSet volumes will be pinned to specific managers.
+# This allows for fault tolerances with file store.
+workloadManager: Deployment
+
 ## When using GitLab Runner Helm Chart with gitlab-runner-ubi-images (https://gitlab.com/gitlab-org/ci-cd/gitlab-runner-ubi-images/container_registry)
 ## the installation fails because `dumb-init` is not packaged in the image. However, `tini` is present.
 ## This configuration will allow gitlab-runner-ubi-images users to explicitly enable the use of `tini` instead of `dumb-init`
