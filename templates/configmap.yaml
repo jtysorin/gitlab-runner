@@ -39,9 +39,7 @@ data:
       export CACHE_S3_SECRET_KEY=$(cat /secrets/secretkey)
     fi
 
-    if [[ -f /secrets/gcs-applicaton-credentials-file ]]; then
-      export GOOGLE_APPLICATION_CREDENTIALS="/secrets/gcs-applicaton-credentials-file"
-    elif [[ -f /secrets/gcs-application-credentials-file ]]; then
+    if [[ -f /secrets/gcs-application-credentials-file ]]; then
       export GOOGLE_APPLICATION_CREDENTIALS="/secrets/gcs-application-credentials-file"
     else
       if [[ -f /secrets/gcs-access-id && -f /secrets/gcs-private-key ]]; then
