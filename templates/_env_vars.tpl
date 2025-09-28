@@ -20,6 +20,10 @@
 {{- if .Values.envVars -}}
 {{ range .Values.envVars }}
 - name: {{ .name }}
+{{- if .valueFrom }}
+  valueFrom: 
+{{ toYaml .valueFrom | indent 4 }}
+{{- else -}}
   value: {{ .value | quote }}
 {{- end }}
 {{- end }}
@@ -51,5 +55,6 @@
   {{- else }}
   value:
   {{- end }}
+{{- end }}
 {{- end }}
 {{- end }}
